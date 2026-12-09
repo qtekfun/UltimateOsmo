@@ -18,6 +18,8 @@ class AppGraph private constructor(val context: Context) {
     val connection = ConnectionController(context, prefs, savedCameras, http)
     val settings = SettingsRepository(context, prefs)
     val live = LiveServicesRepository(context)
+    val thumbnails = ThumbnailLoader(http)
+    val downloads = DownloadQueue(context, http, connection)
 
     companion object {
         @SuppressLint("StaticFieldLeak") // application context only
