@@ -72,6 +72,58 @@
         <item quantity="other">%d files</item>
     </plurals>
     <string name="uo_disconnect">Disconnect</string>
+    <string name="uo_filter_all">All</string>
+    <string name="uo_filter_photos">Photos</string>
+    <string name="uo_filter_videos">Videos</string>
+    <string name="uo_filter_favorites">Favorites</string>
+    <plurals name="uo_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="uo_select_all">Select all</string>
+    <string name="uo_select_day">Select this day</string>
+    <string name="uo_download_n">Download (%1$d)</string>
+    <string name="uo_downloaded">Downloaded</string>
+    <string name="uo_queued">In the download queue</string>
+    <string name="uo_today">Today</string>
+    <string name="uo_yesterday">Yesterday</string>
+
+    <!-- Viewer -->
+    <string name="uo_details">Details</string>
+    <string name="uo_trim_start">Start</string>
+    <string name="uo_trim_end">End</string>
+    <string name="uo_clear">Clear</string>
+    <string name="uo_capture_frame">Save this frame as a photo</string>
+    <string name="uo_added_to_queue">Added to downloads</string>
+    <string name="uo_download_trimmed">Download trimmed</string>
+    <string name="uo_yes">Yes</string>
+    <string name="uo_no">No</string>
+    <string name="uo_detail_name">Name</string>
+    <string name="uo_detail_date">Date</string>
+    <string name="uo_detail_resolution">Resolution</string>
+    <string name="uo_detail_fps">Frame rate</string>
+    <string name="uo_detail_duration">Duration</string>
+    <string name="uo_detail_size">Size</string>
+    <string name="uo_detail_path">Path on the camera</string>
+    <string name="uo_cant_play">This clip can\'t be played.</string>
+    <string name="uo_play_pause">Play or pause</string>
+
+    <!-- Downloads -->
+    <string name="uo_downloads">Downloads</string>
+    <string name="uo_downloads_empty">Nothing in the queue. Select photos or videos and tap Download.</string>
+    <string name="uo_speed">%1$s/s</string>
+    <string name="uo_waiting_network">Waiting for the camera\'s Wi‑Fi to come back…</string>
+    <string name="uo_summary">%1$d saved · %2$d already there · %3$d failed</string>
+    <string name="uo_pause">Pause</string>
+    <string name="uo_resume">Resume</string>
+    <string name="uo_cancel_all">Cancel all</string>
+    <string name="uo_retry_failed">Retry failed</string>
+    <string name="uo_clear_finished">Clear list</string>
+    <string name="uo_job_queued">Waiting</string>
+    <string name="uo_job_saved">Saved</string>
+    <string name="uo_job_skipped">Already in the gallery</string>
+    <string name="uo_job_failed">Failed</string>
+    <string name="uo_job_cancelled">Cancelled</string>
     <string name="uo_gallery_empty">No photos or videos on this camera.</string>
 
     <!-- Settings -->
