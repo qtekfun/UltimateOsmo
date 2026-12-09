@@ -186,7 +186,14 @@ private fun MediaPage(
     LaunchedEffect(shown.path, current, galleryState.downloaded) { if (current) savedUri = vm.savedUri(shown) }
 
     Box(Modifier.fillMaxSize()) {
-        if (shown.isVideo) {
+        if (!shown.isVideo && !shown.isImage) {
+            Thumb(vm, vm.thumbPath(shown))
+            Text(
+                stringResource(R.string.no_preview, shown.ext), color = Color.White,
+                modifier = Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.6f), MaterialTheme.shapes.small).padding(12.dp),
+            )
+            Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures(onTap = { onToggleControls() }) })
+        } else if (shown.isVideo) {
             if (current) {
                 VideoSurface(vm.streamUrls(shown), onReady = { videoView = it }, onState = { player = it })
             } else {
@@ -415,7 +422,10 @@ private fun Photo(
     val density = LocalDensity.current
     val maxW = with(density) { config.screenWidthDp.dp.roundToPx() }
     val maxH = with(density) { config.screenHeightDp.dp.roundToPx() }
-    val full by produceState<Bitmap?>(null, f.path, current) { if (current) value = vm.loadPhoto(f, isMember, maxW, maxH) }
+    // null = loading; Result failure = no preview (upstream: preview_unavailable).
+    val full by produceState<Result<Bitmap>?>(null, f.path, current) {
+        if (current) value = vm.loadPhoto(f, isMember, maxW, maxH)?.let { Result.success(it) } ?: Result.failure(IllegalStateException())
+    }
     var scale by remember(f.path) { mutableFloatStateOf(1f) }
     var offset by remember(f.path) { mutableStateOf(Offset.Zero) }
     LaunchedEffect(scale > 1f) { onZoomChanged(scale > 1f) }
@@ -442,7 +452,7 @@ private fun Photo(
             },
         contentAlignment = Alignment.Center,
     ) {
-        val bmp = full
+        val bmp = full?.getOrNull()
         if (bmp != null) {
             Image(
                 bmp.asImageBitmap(), f.name, contentScale = ContentScale.Fit,
@@ -452,7 +462,12 @@ private fun Photo(
             )
         } else {
             Thumb(vm, vm.thumbPath(f))
-            if (current) CircularProgressIndicator(color = Color.White)
+            if (full?.isFailure == true) {
+                Text(
+                    stringResource(R.string.preview_unavailable), color = Color.White,
+                    modifier = Modifier.background(Color.Black.copy(alpha = 0.6f), MaterialTheme.shapes.small).padding(12.dp),
+                )
+            } else if (current) CircularProgressIndicator(color = Color.White)
         }
     }
 }

@@ -20,6 +20,9 @@ class AppGraph private constructor(val context: Context) {
     val live = LiveServicesRepository(context, prefs)
     val thumbnails = ThumbnailLoader(http)
     val downloads = DownloadQueue(context, http, connection)
+    val lastStatus = LastStatusStore(prefs)
+
+    init { connection.onStatusFor = lastStatus::save }
 
     companion object {
         @SuppressLint("StaticFieldLeak") // application context only

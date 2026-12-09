@@ -24,6 +24,7 @@ data class CamerasUiState(
     val scanning: Boolean = false,
     val lock: LockState? = null,
     val connection: ConnectionState = ConnectionState(),
+    val lastStatus: Map<String, LastStatus> = emptyMap(),
 )
 
 /** One-shot things the camera screen has to do. */
@@ -50,8 +51,8 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     /** A shortcut asked for this camera: connect as soon as the scan sees it. upstream: autoPickMac */
     private var autoPickMac: String? = null
 
-    val state: StateFlow<CamerasUiState> = combine(scan.state, live.lock, connection.state) { s, lock, conn ->
-        CamerasUiState(s.cameras, s.scanning, lock, conn)
+    val state: StateFlow<CamerasUiState> = combine(scan.state, live.lock, connection.state, graph.lastStatus.all) { s, lock, conn, last ->
+        CamerasUiState(s.cameras, s.scanning, lock, conn, last)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), CamerasUiState())
 
     init {
@@ -62,6 +63,20 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         connection.onCameraSaved = { scan.rebuild(); Shortcuts.refresh(app) }
+        // Test hook `--ez offload true [--es pick <name|brand>]`: connect once the scan ends.
+        viewModelScope.launch {
+            var was = false
+            scan.state.collect { s ->
+                val pk = TestHooks.pick
+                if (was && !s.scanning && pk != null && !connection.state.value.active) {
+                    TestHooks.pick = null
+                    s.cameras.firstOrNull { e ->
+                        e.inRange && ((e.name ?: "").contains(pk, true) || scan.discovered(e.mac)?.brand?.name.equals(pk, true))
+                    }?.let { connect(it, confirmed = true) }
+                }
+                was = s.scanning
+            }
+        }
         // The stream released the link: say how it ended and rescan so the camera shows in range again.
         viewModelScope.launch {
             live.rtmpEnded.collect { reason -> send(CamerasEffect.Message(R.string.uo_plain, reason)); scan() }
@@ -115,6 +130,7 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     /** upstream: MainActivity.forgetCamera */
     fun forget(entry: CameraEntry) {
         graph.savedCameras.remove(entry.mac)
+        graph.lastStatus.remove(entry.mac)
         graph.prefs.edit().remove("pass_${entry.mac}").apply()
         Logs.line("Forgot ${entry.name ?: entry.mac}")
         Shortcuts.refresh(getApplication())

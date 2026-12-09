@@ -92,6 +92,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
                 files.value = s.files
                 local.value = GalleryUiState(name = s.name, moreAvailable = s.datalink.moreAvailable)
                 refreshDownloaded()
+                if (TestHooks.pageAuto) loadMore()
             }
         }
         downloads.onSaved = { job -> local.update { it.copy(downloaded = it.downloaded + job.file.path) } }
@@ -223,6 +224,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
             }
             local.update { it.copy(loadingMore = false, moreAvailable = s.datalink.moreAvailable) }
             refreshDownloaded()
+            if (TestHooks.pageAuto && s.datalink.moreAvailable) { kotlinx.coroutines.delay(400); loadMore() }
         }
     }
 

@@ -115,6 +115,9 @@ class ConnectionController(
     private val _status = MutableStateFlow(CameraStatus())
     val status: StateFlow<CameraStatus> = _status.asStateFlow()
 
+    /** Every status push, with the camera's address (to remember it for the camera card). */
+    var onStatusFor: ((String, CameraStatus) -> Unit)? = null
+
     /** Called on the main thread after a camera connected and was saved (refresh shortcuts, the list…). */
     var onCameraSaved: (() -> Unit)? = null
 
@@ -164,6 +167,15 @@ class ConnectionController(
     private val storage = StorageResolver(http)
 
     /** Test hooks, as upstream's `am start` extras: `pin`, `nojoin`. */
+    /** Test hook `--ez wifi true --es ssid X --es pass P`: the AP is already awake, join it directly. */
+    fun startWifiOnly(ssid: String, pass: String) {
+        main.postDelayed({
+            offloadSsid = ssid
+            _state.value = ConnectionState(step = ConnectionStep.WIFI, progress = 35, name = ssid)
+            startWifiFlow(ssid, pass)
+        }, 500)
+    }
+
     fun setTestHooks(pin: String?, noJoin: Boolean) {
         pinOverride = pin
         this.noJoin = noJoin
@@ -450,7 +462,7 @@ class ConnectionController(
                 val c: MediaSession =
                     if (m.isDrone) DroneSession(Logs::line, m.datalinkPort, bleDroneSerial)
                     else CameraSession(Logs::line, m.datalinkPort, m.tcpPoke)
-                c.onStatus = { s -> _status.value = s }
+                c.onStatus = { s -> _status.value = s; onStatusFor?.invoke(currentAddress.orEmpty(), s) }
                 c.onFetchProgress = { fp -> setProgress(60 + fp * 38 / 100) }
                 pendingSession = c
                 val f = runCatching { c.fetchFileList(CAMERA_IP) }

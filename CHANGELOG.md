@@ -14,4 +14,6 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 - Downloads sheet: per-file and total progress, speed, pause, resume, cancel, retry and a summary; waits for the camera Wi‑Fi to come back.
 - Viewer: swipe between items, pinch and double-tap zoom, video playback with highlights, trim, frame capture, burst frames, RAW or WAV companion offer, details, share and edit of the saved copy.
 - RTMP livestream from a camera card: form with network, address, resolution, bitrate and stabilization; banner with progress, battery and stop.
+- Camera cards show the last known battery and storage.
+- All upstream adb test hooks work in the new interface.
 - Settings: theme, colors from wallpaper, save and share logs, downloads folder, about and credits.

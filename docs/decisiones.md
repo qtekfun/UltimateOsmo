@@ -12,8 +12,8 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D19 | La tarjeta «No se pudo unir» aparece siempre, con campo de contraseña | Upstream no muestra nada si no había contraseña guardada y la conexión simplemente se para |
 | D20 | Nuevo error «No se puede contactar con la cámara» si el BLE cae antes de emparejar | Upstream solo ocultaba la barra de progreso |
 | D21 | ~~Livestream RTMP desactivado hasta la Fase 4~~ Hecho: formulario, banner con progreso, batería y botón Parar | El formulario RTMP es parte de la Fase 4; mientras, la interfaz antigua sigue en el APK pero sin lanzador |
-| D22 | Ganchos de prueba soportados: `pin`, `nojoin` y el atajo de cámara. `autoscan`, `wifi`, `offload`, `pageforce`, `pagesize`, `pageauto`, `nowriterefresh` quedan para la Fase 4 | Solo afectan a pruebas con `adb` |
-| D23 | Batería y almacenamiento en la tarjeta de cámara: todavía no | Solo se conocen con la cámara conectada; se guardará el último estado conocido en la Fase 2 |
+| D22 | Todos los ganchos de prueba de upstream con los mismos nombres (`pin`, `nojoin`, `autoscan`, `wifi`, `offload`/`pick`, `pageforce`, `pagesize`, `pageauto`, `nowriterefresh`) y el atajo de cámara, en `state/TestHooks.kt`. `autoscan` no hace nada porque la pantalla de cámaras ya busca al abrirse | Solo afectan a pruebas con `adb` |
+| D23 | La tarjeta de cámara muestra la última batería y almacenamiento conocidos, con «hace X» | Se guardan en `uo_last_<mac>` (prefs) en cada aviso de estado; se borran al olvidar la cámara |
 | D25 | La cola de descargas llama a `MediaDownloader.run` con un archivo cada vez | Permite pausar, cancelar y reintentar sin tocar el motor. Pausar y cancelar actúan al terminar el archivo en curso; el parcial queda reanudable |
 | D26 | Selección y cola separadas: «Descargar (n)» pone en cola lo seleccionado y empieza ya | Upstream usa la selección como cola. Separarlo deja seguir navegando y seleccionando mientras descarga |
 | D27 | Si cae el Wi‑Fi de la cámara la cola se pausa sola y reintenta los fallidos al reconectar | Igual que `maybeResumeAfterRejoin` de upstream, pero visible en la hoja de descargas |
@@ -21,6 +21,8 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D29 | El visor sigue usando `VideoView` (MediaPlayer), sin ExoPlayer | Es lo que usa upstream y no añade dependencias. Las miniaturas al arrastrar la barra reutilizan `ui.ScrubFrames` |
 | D30 | Al cerrar la sesión con la cámara, lo que quedaba en cola pasa a «fallido» para reintentarlo después | Upstream perdía la cola |
 | D31 | El menú de la tarjeta sigue activo con GPS o RTMP en marcha; cada acción comprueba y avisa | Así se llega al diálogo «¿Parar la emisión?» antes de iniciar GPS, como en upstream |
+| D32 | La interfaz antigua (`ui/MainActivity`, `ui/MediaPreviewActivity` y sus vistas) se queda en el APK, sin lanzador, hasta probar la nueva con cámaras reales | Sirve de comparación con `adb shell am start -n com.qtekfun.ultimateosmo.debug/dev.konraditurbe.osmosis.ui.MainActivity` y mantiene limpio el diff para portar cambios de upstream. Se retira en un PR aparte cuando confirmes la paridad (P7) |
+| D33 | El PR de Dependabot que toca los workflows no se fusiona solo | Cambiar CI necesita tu visto bueno |
 | D24 | Los textos de la interfaz están en `values*/strings_ultimate.xml` con prefijo `uo_`; de, uk y zh‑rCN usan el inglés hasta traducirse | Conflictos mínimos con upstream |
 
 ## Dudas abiertas
@@ -28,3 +30,4 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 Ver `docs/fase0.md`, sección 6 (P1 a P5), y además:
 
 - **P6.** ¿Subimos a AGP 9 y compileSdk 37 para tener Material 3 Expressive completo? Cambia la cadena de compilación respecto a upstream y a lo que F‑Droid usa hoy para Osmosis.
+- **P7.** ¿Retiro ya la interfaz antigua o espero a que pruebes la nueva con tus cámaras?

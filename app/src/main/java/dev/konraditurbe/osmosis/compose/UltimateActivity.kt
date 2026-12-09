@@ -11,11 +11,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.konraditurbe.osmosis.compose.theme.UltimateTheme
 import dev.konraditurbe.osmosis.state.AppGraph
 import dev.konraditurbe.osmosis.state.Logs
+import dev.konraditurbe.osmosis.state.TestHooks
 import dev.konraditurbe.osmosis.state.Shortcuts
 
 /**
  * The only activity of the new interface. upstream: MainActivity (launcher), whose test hooks
- * (`pin`, `nojoin`, `autoscan`) and launcher shortcut extra are read here with the same names.
+ * (see state.TestHooks) and launcher shortcut extra are read here with the same names.
  */
 class UltimateActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,6 +27,7 @@ class UltimateActivity : ComponentActivity() {
         val graph = AppGraph.get(this)
         if (savedInstanceState == null) {
             Logs.line("UltimateOsmo $packageName started")
+            Logs.selfTestDuml()
             readTestHooks(intent)
             Shortcuts.refresh(this)
         }
@@ -46,10 +48,7 @@ class UltimateActivity : ComponentActivity() {
     private val pendingShortcut = ShortcutRequest()
 
     private fun readTestHooks(intent: Intent) {
-        AppGraph.get(this).connection.setTestHooks(
-            pin = intent.getStringExtra("pin"),
-            noJoin = intent.getBooleanExtra("nojoin", false),
-        )
+        TestHooks.read(intent, AppGraph.get(this))
         intent.getStringExtra(Shortcuts.EXTRA_MAC)?.let { pendingShortcut.set(it) }
     }
 }
