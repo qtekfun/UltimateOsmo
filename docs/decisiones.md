@@ -21,6 +21,8 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D29 | El visor sigue usando `VideoView` (MediaPlayer), sin ExoPlayer | Es lo que usa upstream y no añade dependencias. Las miniaturas al arrastrar la barra reutilizan `ui.ScrubFrames` |
 | D30 | Al cerrar la sesión con la cámara, lo que quedaba en cola pasa a «fallido» para reintentarlo después | Upstream perdía la cola |
 | D31 | El menú de la tarjeta sigue activo con GPS o RTMP en marcha; cada acción comprueba y avisa | Así se llega al diálogo «¿Parar la emisión?» antes de iniciar GPS, como en upstream |
+| D32 | La interfaz antigua (`ui/MainActivity`, `ui/MediaPreviewActivity` y sus vistas) se queda en el APK, sin lanzador, hasta probar la nueva con cámaras reales | Sirve de comparación con `adb shell am start -n com.qtekfun.ultimateosmo.debug/dev.konraditurbe.osmosis.ui.MainActivity` y mantiene limpio el diff para portar cambios de upstream. Se retira en un PR aparte cuando confirmes la paridad (P7) |
+| D33 | El PR de Dependabot que toca los workflows no se fusiona solo | Cambiar CI necesita tu visto bueno |
 | D24 | Los textos de la interfaz están en `values*/strings_ultimate.xml` con prefijo `uo_`; de, uk y zh‑rCN usan el inglés hasta traducirse | Conflictos mínimos con upstream |
 
 ## Dudas abiertas
@@ -28,3 +30,4 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 Ver `docs/fase0.md`, sección 6 (P1 a P5), y además:
 
 - **P6.** ¿Subimos a AGP 9 y compileSdk 37 para tener Material 3 Expressive completo? Cambia la cadena de compilación respecto a upstream y a lo que F‑Droid usa hoy para Osmosis.
+- **P7.** ¿Retiro ya la interfaz antigua o espero a que pruebes la nueva con tus cámaras?
