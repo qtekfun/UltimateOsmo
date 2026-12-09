@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UltimateOsmo launcher foreground: a pocket gimbal camera (lens head on a handle) with a download arrow.
+     Drawn inside the 66 dp safe zone of the 108 dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Handle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,46 L64,46 A6,6 0 0 1 70,52 L70,78 A8,8 0 0 1 62,86 L46,86 A8,8 0 0 1 38,78 L38,52 A6,6 0 0 1 44,46 Z" />
+    <!-- Head -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22 A14,14 0 1 1 53.99,22 Z" />
+    <!-- Lens -->
+    <path
+        android:fillColor="#00696E"
+        android:pathData="M54,29 A7,7 0 1 1 53.99,29 Z" />
+    <!-- Download arrow on the handle -->
+    <path
+        android:fillColor="#00696E"
+        android:pathData="M51,56 L57,56 L57,66 L62,66 L54,75 L46,66 L51,66 Z" />
+</vector>
