@@ -140,4 +140,7 @@
     <string name="uo_job_skipped">Ya está en la galería</string>
     <string name="uo_job_failed">Error</string>
     <string name="uo_job_cancelled">Cancelado</string>
+    <string name="uo_rtmp_url">Dirección RTMP</string>
+    <string name="uo_rtmp_starting">Iniciando la emisión en %1$s: %2$s</string>
+    <string name="uo_rtmp_live">En directo desde %1$s a %2$s</string>
 </resources>
