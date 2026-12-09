@@ -62,6 +62,20 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         connection.onCameraSaved = { scan.rebuild(); Shortcuts.refresh(app) }
+        // Test hook `--ez offload true [--es pick <name|brand>]`: connect once the scan ends.
+        viewModelScope.launch {
+            var was = false
+            scan.state.collect { s ->
+                val pk = TestHooks.pick
+                if (was && !s.scanning && pk != null && !connection.state.value.active) {
+                    TestHooks.pick = null
+                    s.cameras.firstOrNull { e ->
+                        e.inRange && ((e.name ?: "").contains(pk, true) || scan.discovered(e.mac)?.brand?.name.equals(pk, true))
+                    }?.let { connect(it, confirmed = true) }
+                }
+                was = s.scanning
+            }
+        }
         // The stream released the link: say how it ended and rescan so the camera shows in range again.
         viewModelScope.launch {
             live.rtmpEnded.collect { reason -> send(CamerasEffect.Message(R.string.uo_plain, reason)); scan() }

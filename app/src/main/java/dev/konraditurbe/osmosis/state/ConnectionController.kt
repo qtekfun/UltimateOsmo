@@ -164,6 +164,15 @@ class ConnectionController(
     private val storage = StorageResolver(http)
 
     /** Test hooks, as upstream's `am start` extras: `pin`, `nojoin`. */
+    /** Test hook `--ez wifi true --es ssid X --es pass P`: the AP is already awake, join it directly. */
+    fun startWifiOnly(ssid: String, pass: String) {
+        main.postDelayed({
+            offloadSsid = ssid
+            _state.value = ConnectionState(step = ConnectionStep.WIFI, progress = 35, name = ssid)
+            startWifiFlow(ssid, pass)
+        }, 500)
+    }
+
     fun setTestHooks(pin: String?, noJoin: Boolean) {
         pinOverride = pin
         this.noJoin = noJoin
