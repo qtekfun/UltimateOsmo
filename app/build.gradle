@@ -3,52 +3,52 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
-// Release signing — reads keystore.properties (created by CI from repo secrets). When it is absent
-// — a plain source checkout, or a downstream packager such as F-Droid that signs with its own key —
-// no signingConfig is attached at all and assembleRelease emits app-release-unsigned.apk. Attaching
-// an empty signingConfig instead fails packageRelease with "missing required property storeFile".
-def keystorePropsFile = rootProject.file("keystore.properties")
-def keystoreProps = new Properties()
-if (keystorePropsFile.exists()) {
-    keystoreProps.load(new FileInputStream(keystorePropsFile))
-}
+// UltimateOsmo: version and signing (see RELEASING.md). appVersion in gradle.properties is the only
+// version; the version code is derived from it. The release key comes from environment variables
+// (UO_KEYSTORE_FILE, UO_KEYSTORE_PASSWORD, UO_KEY_ALIAS, UO_KEY_PASSWORD); without them
+// assembleRelease builds an unsigned APK, which is what F-Droid builds before comparing.
+def appVersion = providers.gradleProperty("appVersion").get()
+def versionMatch = (appVersion =~ /^(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/)
+if (!versionMatch.matches()) throw new GradleException("appVersion must be X.Y.Z or X.Y.Z-rc.N: " + appVersion)
+def derivedVersionCode = (versionMatch.group(1).toInteger() * 10000 + versionMatch.group(2).toInteger() * 100 +
+        versionMatch.group(3).toInteger()) * 100 + (versionMatch.group(4) != null ? versionMatch.group(4).toInteger() : 99)
+def releaseKeystore = System.getenv("UO_KEYSTORE_FILE")
+def hasReleaseKey = releaseKeystore != null && !releaseKeystore.isEmpty() && file(releaseKeystore).exists()
 
 android {
     namespace 'dev.konraditurbe.osmosis'
     compileSdk 36
 
     defaultConfig {
-        applicationId "dev.konraditurbe.osmosis"
+        applicationId "com.qtekfun.ultimateosmo"
         minSdk 29
         targetSdk 36
-        // Must exceed every code already in a tester's hands: 20 went out as
-        // 1.3.3-action1-playback, 22 as 1.3.1-rc1, 23 was tagged v1.3.1 but never published, 24 is
-        // the published v1.3.2, 25 the published v1.4.0, 26 the published v1.4.1, 27 the published
-        // v1.4.2 and 28 the published v1.4.3. 32 went out as the 1.5.1-rc1 tester build, 33 as
-        // 1.5.1-rc2 (from time-sync-fixes, not this branch) and 34 as 1.5.1-rc3. 35 is 1.5.1-rc4 on
-        // time-sync-fixes; 36-44 went out as 1.5.1-action1 through 1.5.1-action1.9 from
-        // support-osmo-action-1 (issue #32). 45 is the published v1.6.0, and its -action1.apk. 46 is
-        // the 1.6.1-rc1 tester build (issue #61).
-        versionCode 46
-        versionName "1.6.1-rc1"
+        versionCode derivedVersionCode
+        versionName appVersion
     }
 
     signingConfigs {
-        release {
-            if (keystorePropsFile.exists()) {
-                storeFile file(keystoreProps['storeFile'])   // resolves relative to app/ → repo root
-                storePassword keystoreProps['storePassword']
-                keyAlias keystoreProps['keyAlias']
-                keyPassword keystoreProps['keyPassword']
+        if (hasReleaseKey) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("UO_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("UO_KEY_ALIAS")
+                keyPassword System.getenv("UO_KEY_PASSWORD")
             }
         }
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
         release {
-            if (keystorePropsFile.exists()) {
+            if (hasReleaseKey) {
                 signingConfig signingConfigs.release
             }
+            // Reproducible builds: no VCS info in the APK.
+            vcsInfo.include = false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
