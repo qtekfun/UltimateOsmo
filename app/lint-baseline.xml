@@ -1,0 +1,1031 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.13.2" type="baseline" client="gradle" dependencies="false" name="AGP (8.13.2)" variant="all" version="8.13.2">
+
+    <issue
+        id="CutPasteId"
+        message="The id `R.id.topInfo` has already been looked up in this method; possible cut &amp; paste error?"
+        errorLine1="        topInfo = findViewById(R.id.topInfo)"
+        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="164"
+            column="19"/>
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="133"
+            column="40"
+            message="First usage here"/>
+    </issue>
+
+    <issue
+        id="CutPasteId"
+        message="The id `R.id.savedActions` has already been looked up in this method; possible cut &amp; paste error?"
+        errorLine1="        savedActions = findViewById(R.id.savedActions)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="165"
+            column="24"/>
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="133"
+            column="68"
+            message="First usage here"/>
+    </issue>
+
+    <issue
+        id="CutPasteId"
+        message="The id `R.id.controls` has already been looked up in this method; possible cut &amp; paste error?"
+        errorLine1="        controls = findViewById(R.id.controls)"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="172"
+            column="20"/>
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="134"
+            column="43"
+            message="First usage here"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 31 (current min is 29): `android.graphics.ImageFormat#YCBCR_P010`"
+        errorLine1="        val p010 = img.format == ImageFormat.YCBCR_P010"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/FrameCapture.kt"
+            line="199"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="CoarseFineLocation"
+        message="If you need access to FINE location, you must request both `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION`"
+        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.ACCESS_FINE_LOCATION&quot; />"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="13"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="VectorRaster"
+        message="Limit vector icons sizes to 200×200 to keep icon drawing fast; see https://developer.android.com/studio/write/vector-asset-studio#when for more"
+        errorLine1="    android:width=&quot;220dp&quot;"
+        errorLine2="                   ~~~~~">
+        <location
+            file="src/main/res/drawable/mavic3_power_face.xml"
+            line="7"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="UseAppTint"
+        message="Must use `app:tint` instead of `android:tint`"
+        errorLine1="                        android:tint=&quot;#FFFFFF&quot; />"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="210"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseAppTint"
+        message="Must use `app:tint` instead of `android:tint`"
+        errorLine1="                        android:tint=&quot;#FFFFFF&quot; />"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="219"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseAppTint"
+        message="Must use `app:tint` instead of `android:tint`"
+        errorLine1="                        android:tint=&quot;#FFFFFF&quot; />"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="229"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseAppTint"
+        message="Must use `app:tint` instead of `android:tint`"
+        errorLine1="            android:tint=&quot;@color/osmo_ink&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_camera.xml"
+            line="138"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="        background = context.getDrawable(R.drawable.pill_bg)"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/StatusPillView.kt"
+            line="47"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="        background = context.getDrawable(R.drawable.pill_bg)"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/StatusPillView.kt"
+            line="47"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            progressDrawable = context.getDrawable(R.drawable.battery_progress)"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/StatusPillView.kt"
+            line="62"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            background = context.getDrawable(R.drawable.status_dot)"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/StatusPillView.kt"
+            line="159"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            background = context.getDrawable(R.drawable.status_dot)"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/StatusPillView.kt"
+            line="159"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                                toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                        ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1957"
+            column="73"/>
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="164"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                                toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                        ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1957"
+            column="73"/>
+        <location
+            file="src/main/res/values-es/strings.xml"
+            line="164"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                                toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                        ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1957"
+            column="73"/>
+        <location
+            file="src/main/res/values-uk/strings.xml"
+            line="164"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                                toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                        ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1957"
+            column="73"/>
+        <location
+            file="src/main/res/values-zh-rCN/strings.xml"
+            line="156"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                                toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                        ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1957"
+            column="73"/>
+        <location
+            file="src/main/res/values/strings.xml"
+            line="166"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                        toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2023"
+            column="65"/>
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="164"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                        toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2023"
+            column="65"/>
+        <location
+            file="src/main/res/values-es/strings.xml"
+            line="164"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                        toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2023"
+            column="65"/>
+        <location
+            file="src/main/res/values-uk/strings.xml"
+            line="164"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                        toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2023"
+            column="65"/>
+        <location
+            file="src/main/res/values-zh-rCN/strings.xml"
+            line="156"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="StringFormatMatches"
+        message="Wrong argument type for formatting argument &apos;#1&apos; in `delete_failed`: conversion is &apos;`x`&apos;, received `Object` (argument #2 in method call) (Did you mean formatting character &apos;s&apos; or &apos;h&apos;?)"
+        errorLine1="                        toast(getString(R.string.delete_failed, status))"
+        errorLine2="                                                                ~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2023"
+            column="65"/>
+        <location
+            file="src/main/res/values/strings.xml"
+            line="166"
+            column="5"
+            message="Conflicting argument declaration here"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;saved&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;cameras_in_range&quot;>%1$d/%2$d saved in range · %3$d new&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="21"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;files&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;bulk_delete_title&quot;>Delete %1$d files from the camera?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="159"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;more&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;bulk_delete_and_more&quot;>…and %1$d more&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="161"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;files&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;bulk_deleting&quot;>Deleting %1$d files…&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="163"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;files&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;bulk_deleted&quot;>Deleted %1$d files&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="164"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;files&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;overall_progress_files&quot;>Overall: %1$d/%2$d files&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="170"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;saved&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;download_done&quot;>Done: %1$d saved, %2$d skipped, %3$d failed&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="172"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="InsecureBaseConfiguration"
+        message="Insecure Base Configuration"
+        errorLine1="    &lt;base-config cleartextTrafficPermitted=&quot;true&quot; />"
+        errorLine2="                                            ~~~~">
+        <location
+            file="src/main/res/xml/network_security_config.xml"
+            line="5"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="DataExtractionRules"
+        message="The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+        errorLine1="        android:allowBackup=&quot;false&quot;"
+        errorLine2="                             ~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="34"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        if (i >= 0) notifyItemChanged(i) else notifyDataSetChanged()"
+        errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaGridAdapter.kt"
+            line="250"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        if (changed) { notifyDataSetChanged(); onQueueChanged?.invoke() }"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaGridAdapter.kt"
+            line="285"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged()   // toggles checkbox visibility on every cell"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaGridAdapter.kt"
+            line="327"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="NotifyDataSetChanged"
+        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
+        errorLine1="        notifyDataSetChanged()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaGridAdapter.kt"
+            line="337"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="Recycle"
+        message="This `Cursor` should be freed up after use with `#close()`"
+        errorLine1="                    .query(collection, proj, sel, arrayOf(file.name, &quot;$relPath%&quot;), null)"
+        errorLine2="                     ~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="345"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="        val vertAcc = if (Build.VERSION.SDK_INT >= 26 &amp;&amp; loc.hasVerticalAccuracy()) (loc.verticalAccuracyMeters * 1000).roundToInt() else 1000"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/rsdk/GpsService.kt"
+            line="235"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="        val speedAcc = if (Build.VERSION.SDK_INT >= 26 &amp;&amp; loc.hasSpeedAccuracy()) (loc.speedAccuracyMetersPerSecond * 100).roundToInt() else 10"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/rsdk/GpsService.kt"
+            line="236"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 29"
+        errorLine1="                val intent = if (Build.VERSION.SDK_INT >= 29)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1334"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 29. Merge all the resources in this folder into `mipmap-anydpi`.">
+        <location
+            file="src/main/res/mipmap-anydpi-v26"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 23"
+        errorLine1="        &lt;item name=&quot;android:windowLightStatusBar&quot; tools:targetApi=&quot;m&quot;>@bool/osmo_light_system_bars&lt;/item>"
+        errorLine2="                                                  ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="29"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 27"
+        errorLine1="        &lt;item name=&quot;android:windowLightNavigationBar&quot; tools:targetApi=&quot;o_mr1&quot;>@bool/osmo_light_system_bars&lt;/item>"
+        errorLine2="                                                      ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/themes.xml"
+            line="30"
+            column="55"/>
+    </issue>
+
+    <issue
+        id="NestedWeights"
+        message="Nested weights are bad for performance"
+        errorLine1="            android:layout_weight=&quot;1&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_main.xml"
+            line="98"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `#000000` with a theme that also paints a background (inferred theme is `@style/Theme.Osmosis`)"
+        errorLine1="    android:background=&quot;#000000&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="13"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `#22FFFFFF` with a theme that also paints a background (inferred theme is `@style/Theme.Osmosis`)"
+        errorLine1="    android:background=&quot;#22FFFFFF&quot;>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_media.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="IconLauncherShape"
+        message="Launcher icons should not fill every pixel of their square region; see the design guide for details">
+        <location
+            file="src/main/res/mipmap-hdpi/ic_launcher_adaptive_back.png"/>
+    </issue>
+
+    <issue
+        id="IconLauncherShape"
+        message="Launcher icons should not fill every pixel of their square region; see the design guide for details">
+        <location
+            file="src/main/res/mipmap-mdpi/ic_launcher_adaptive_back.png"/>
+    </issue>
+
+    <issue
+        id="IconLauncherShape"
+        message="Launcher icons should not fill every pixel of their square region; see the design guide for details">
+        <location
+            file="src/main/res/mipmap-xhdpi/ic_launcher_adaptive_back.png"/>
+    </issue>
+
+    <issue
+        id="IconLauncherShape"
+        message="Launcher icons should not fill every pixel of their square region; see the design guide for details">
+        <location
+            file="src/main/res/mipmap-xxhdpi/ic_launcher_adaptive_back.png"/>
+    </issue>
+
+    <issue
+        id="IconLauncherShape"
+        message="Launcher icons should not fill every pixel of their square region; see the design guide for details">
+        <location
+            file="src/main/res/mipmap-xxxhdpi/ic_launcher_adaptive_back.png"/>
+    </issue>
+
+    <issue
+        id="MonochromeLauncherIcon"
+        message="The application adaptive icon is missing a monochrome tag"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="IconMissingDensityFolder"
+        message="Missing density variation folders in `src/main/res`: drawable-hdpi, drawable-mdpi, drawable-xhdpi">
+        <location
+            file="src/main/res"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `10sp`"
+        errorLine1="            android:textSize=&quot;10sp&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_camera.xml"
+            line="115"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `10sp`"
+        errorLine1="            android:textSize=&quot;10sp&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_camera.xml"
+            line="129"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="SmallSp"
+        message="Avoid using sizes smaller than `11sp`: `10sp`"
+        errorLine1="        android:textSize=&quot;10sp&quot; />"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_media.xml"
+            line="25"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ReportShortcutUsage"
+        message="Calling this method indicates use of dynamic shortcuts, but there are no calls to methods that track shortcut usage, such as `pushDynamicShortcut` or `reportShortcutUsed`. Calling these methods is recommended, as they track shortcut usage and allow launchers to adjust which shortcuts appear based on activation history. Please see https://developer.android.com/develop/ui/views/launch/shortcuts/managing-shortcuts#track-usage"
+        errorLine1="        runCatching { ShortcutManagerCompat.setDynamicShortcuts(ctx, shortcuts) }"
+        errorLine2="                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/CameraShortcuts.kt"
+            line="47"
+            column="23"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                prefs.edit().putString(KEY_IDENTITY, it).apply()"
+        errorLine2="                ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/drone/DronePairing.kt"
+            line="37"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="                if (gridGroup.visibility == View.VISIBLE) {"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="308"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            prefs.edit().putBoolean(&quot;save_logs&quot;, checked).apply()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="360"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        getSharedPreferences(&quot;osmosis&quot;, MODE_PRIVATE).edit().remove(&quot;pass_${r.mac}&quot;).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="735"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                        prefs.edit()"
+        errorLine2="                        ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="871"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                prefs.edit().putString(&quot;pass_$addr&quot;, p).apply()"
+        errorLine2="                ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1119"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="        if (gridGroup.visibility == View.VISIBLE)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="1851"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                        currentAddress?.let { getSharedPreferences(&quot;osmosis&quot;, MODE_PRIVATE).edit().putString(&quot;pass_$it&quot;, pass).apply() }"
+        errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2285"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="            if (gridGroup.visibility == View.VISIBLE) {"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt"
+            line="2343"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="        var u = prefs.getString(key, null)?.let { runCatching { Uri.parse(it) }.getOrNull() }"
+        errorLine2="                                                                ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="92"
+            column="65"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            prefs.edit().putString(key, u.toString()).apply()"
+        errorLine2="            ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="98"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            ?: run { log(&quot;open failed: ${f.name}&quot;); prefs.edit().remove(key).apply(); return Result.FAILED }"
+        errorLine2="                                                    ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="103"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            pfd.close(); markComplete(uri); prefs.edit().remove(key).apply(); return Result.SAVED"
+        errorLine2="                                            ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="107"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                markComplete(uri); prefs.edit().remove(key).apply(); return Result.SAVED"
+        errorLine2="                                   ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="158"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="                markComplete(uri); prefs.edit().remove(key).apply(); return Result.SAVED"
+        errorLine2="                                   ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/net/MediaDownloader.kt"
+            line="161"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="            if (savedUri != null &amp;&amp; topInfo.visibility == View.VISIBLE) View.VISIBLE else View.GONE"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="474"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="            if (savedUri != null &amp;&amp; topInfo.visibility == View.VISIBLE) View.VISIBLE else View.GONE"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="474"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="        val uri = Uri.parse(&quot;http://$ip$path&quot;)"
+        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="762"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `SparseArray.size` instead?"
+        errorLine1="                for (i in 0 until msd.size()) {"
+        errorLine2="                                  ~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ble/OsmoScanner.kt"
+            line="79"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            ?: (Random.nextInt() or 1).also { prefs.edit().putInt(&quot;rsdk_device_id&quot;, it).apply() }"
+        errorLine2="                                              ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/rsdk/RsdkController.kt"
+            line="43"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="            ?: ByteArray(6).also { Random.nextBytes(it); prefs.edit().putString(&quot;rsdk_mac&quot;, it.joinToString(&quot;&quot;) { b -> &quot;%02x&quot;.format(b) }).apply() }"
+        errorLine2="                                                         ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/rsdk/RsdkController.kt"
+            line="47"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs.edit().putStringSet(KEY, next).putLong(tsKey(mac), System.currentTimeMillis()).apply()"
+        errorLine2="        ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/core/SavedCameras.kt"
+            line="29"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs.edit().putStringSet(KEY, next).remove(tsKey(mac)).apply()"
+        errorLine2="        ~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/core/SavedCameras.kt"
+            line="36"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="            if (tile.visibility == VISIBLE) return (tray.width - tile.left + tray.paddingStart).toFloat()"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/SwipeRevealLayout.kt"
+            line="252"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ClickableViewAccessibility"
+        message="Custom view ``VideoView`` has `setOnTouchListener` called on it but does not override `performClick`"
+        errorLine1="        videoView.setOnTouchListener(touch)"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="237"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="        topInfo.text = &quot;$name   ·   ${file.dateTaken}   ·   $resFps&quot;"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/dev/konraditurbe/osmosis/ui/MediaPreviewActivity.kt"
+            line="645"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;0:00&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;0:00&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="128"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;0:00&quot;, should use `@string` resource"
+        errorLine1="                    android:text=&quot;0:00&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="145"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;[&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;[&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="197"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;]&quot;, should use `@string` resource"
+        errorLine1="                        android:text=&quot;]&quot;"
+        errorLine2="                        ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="237"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        message="Hardcoded string &quot;0:00&quot;, should use `@string` resource"
+        errorLine1="            android:text=&quot;0:00&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_preview.xml"
+            line="314"
+            column="13"/>
+    </issue>
+
+</issues>

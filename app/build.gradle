@@ -67,6 +67,11 @@ android {
         buildConfig true
     }
 
+    // The lint errors inherited from upstream are in the baseline; new ones fail the build.
+    lint {
+        baseline = file("lint-baseline.xml")
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
