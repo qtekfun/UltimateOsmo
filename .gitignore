@@ -35,3 +35,8 @@ __pycache__/
 
 # Local secrets (GitLab token for F-Droid submission, etc.)
 .env
+
+# UltimateOsmo: signing material never goes in the repo
+/keystore.properties
+*.p12
+release.jks

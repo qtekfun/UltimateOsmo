@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 UltimateOsmo contributors
+# SPDX-License-Identifier: MIT
+
+# Builds the signed release APK for a version tag (vX.Y.Z or vX.Y.Z-rc.N) and publishes it as a
+# GitHub Release, with the notes of that version from CHANGELOG.md. See RELEASING.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Check that the tag matches appVersion
+        run: |
+          version=$(grep '^appVersion=' gradle.properties | cut -d= -f2)
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match appVersion $version"; exit 1; }
+
+      - name: Check and build the release APK
+        env:
+          UO_KEYSTORE_BASE64: ${{ secrets.UO_KEYSTORE_BASE64 }}
+          UO_KEYSTORE_PASSWORD: ${{ secrets.UO_KEYSTORE_PASSWORD }}
+          UO_KEY_ALIAS: ${{ secrets.UO_KEY_ALIAS }}
+          UO_KEY_PASSWORD: ${{ secrets.UO_KEY_PASSWORD }}
+        run: |
+          if [ -z "$UO_KEYSTORE_BASE64" ]; then
+            echo "::error::The UO_KEYSTORE_BASE64 secret is missing (see RELEASING.md)"
+            exit 1
+          fi
+          export UO_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          echo "$UO_KEYSTORE_BASE64" | base64 -d > "$UO_KEYSTORE_FILE"
+          ./gradlew check assembleRelease
+          rm -f "$UO_KEYSTORE_FILE"
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {found=1; next} found && /^## \[/ {exit} found {print}' CHANGELOG.md > notes.md
+          apk="UltimateOsmo-$version.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          prerelease=""
+          case "$version" in *-rc.*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" "$apk" --title "UltimateOsmo $version" --notes-file notes.md $prerelease
