@@ -18,7 +18,7 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D26 | Selección y cola separadas: «Descargar (n)» pone en cola lo seleccionado y empieza ya | Upstream usa la selección como cola. Separarlo deja seguir navegando y seleccionando mientras descarga |
 | D27 | Si cae el Wi‑Fi de la cámara la cola se pausa sola y reintenta los fallidos al reconectar | Igual que `maybeResumeAfterRejoin` de upstream, pero visible en la hoja de descargas |
 | D28 | El visor recorre la lista filtrada que había al abrirlo; las ráfagas y grabaciones en bucle se ven con una tira de fotogramas | Equivale al deslizar de `MediaPreviewActivity` |
-| D29 | El visor sigue usando `VideoView` (MediaPlayer), sin ExoPlayer | Es lo que usa upstream y no añade dependencias. Las miniaturas al arrastrar la barra (`ScrubFrames`) quedan pendientes |
+| D29 | El visor sigue usando `VideoView` (MediaPlayer), sin ExoPlayer | Es lo que usa upstream y no añade dependencias. Las miniaturas al arrastrar la barra reutilizan `ui.ScrubFrames` |
 | D30 | Al cerrar la sesión con la cámara, lo que quedaba en cola pasa a «fallido» para reintentarlo después | Upstream perdía la cola |
 | D24 | Los textos de la interfaz están en `values*/strings_ultimate.xml` con prefijo `uo_`; de, uk y zh‑rCN usan el inglés hasta traducirse | Conflictos mínimos con upstream |
 

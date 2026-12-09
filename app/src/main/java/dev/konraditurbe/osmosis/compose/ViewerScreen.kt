@@ -64,6 +64,7 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -75,6 +76,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -99,6 +101,8 @@ import dev.konraditurbe.osmosis.compose.theme.StatusColors
 import dev.konraditurbe.osmosis.core.CameraFile
 import dev.konraditurbe.osmosis.core.TrimRange
 import dev.konraditurbe.osmosis.state.GalleryViewModel
+import dev.konraditurbe.osmosis.state.Logs
+import dev.konraditurbe.osmosis.ui.ScrubFrames
 import dev.konraditurbe.osmosis.state.ViewerViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -231,8 +235,29 @@ private fun MediaPage(
                     val marks by produceState(emptyList<Int>(), shown.path, current) {
                         if (current) { delay(400); value = vm.highlights(shown) }
                     }
+                    // Preview frames while dragging the bar. upstream: MediaPreviewActivity.startScrubFrames
+                    val scrub = remember(shown.path) { ScrubFrames(Logs::line) }
+                    var scrubAt by remember(shown.path) { mutableStateOf<Long?>(null) }
+                    var scrubBmp by remember(shown.path) { mutableStateOf<Bitmap?>(null) }
+                    val cellPx = with(LocalDensity.current) { SCRUB_W.roundToPx() to SCRUB_H.roundToPx() }
+                    DisposableEffect(scrub) { onDispose { scrub.close() } }
+                    LaunchedEffect(scrub, player.ready, player.url) {
+                        val url = player.url
+                        if (!player.ready || url == null || player.durationMs < MIN_SCRUB_MS) return@LaunchedEffect
+                        delay(600)
+                        scrub.open(url, cellPx.first, cellPx.second) { ms, bmp -> if (ms == scrubAt) scrubBmp = bmp }
+                        scrub.prefetch(player.durationMs, SCRUB_GRID_CELLS)
+                    }
+                    LaunchedEffect(scrubAt) {
+                        val at = scrubAt ?: return@LaunchedEffect
+                        scrubBmp = scrub.nearest(at)
+                        delay(140)
+                        scrub.request(at)
+                    }
                     VideoControls(
                         player = player, marks = marks, trimStart = trimStart, trimEnd = trimEnd,
+                        scrubFrame = scrubBmp.takeIf { scrubAt != null },
+                        onScrub = { scrubAt = it },
                         onPlayPause = { videoView?.let { v -> if (v.isPlaying) v.pause() else v.start() } },
                         onSeek = { ms -> videoView?.seekTo(ms.toInt()) },
                         onSeekBy = { d -> videoView?.let { v -> v.seekTo((v.currentPosition + d).coerceIn(0, v.duration.coerceAtLeast(0))) } },
@@ -432,7 +457,7 @@ private fun Photo(
     }
 }
 
-data class PlayerState(val positionMs: Long = 0, val durationMs: Long = 0, val playing: Boolean = false, val error: String? = null, val ready: Boolean = false)
+data class PlayerState(val positionMs: Long = 0, val durationMs: Long = 0, val playing: Boolean = false, val error: String? = null, val ready: Boolean = false, val url: String? = null)
 
 /** The camera streams the proxy over HTTP; VideoView (MediaPlayer) as upstream, falling back through candidates. */
 @Composable
@@ -466,7 +491,7 @@ private fun VideoSurface(urls: List<String>, onReady: (VideoView) -> Unit, onSta
     LaunchedEffect(view, ready, error) {
         val v = view ?: return@LaunchedEffect
         while (true) {
-            onState(PlayerState(v.currentPosition.toLong(), v.duration.toLong().coerceAtLeast(0), v.isPlaying, error, ready))
+            onState(PlayerState(v.currentPosition.toLong(), v.duration.toLong().coerceAtLeast(0), v.isPlaying, error, ready, urls.getOrNull(index)))
             delay(200)
         }
     }
@@ -478,6 +503,8 @@ private fun VideoControls(
     marks: List<Int>,
     trimStart: Long,
     trimEnd: Long,
+    scrubFrame: Bitmap?,
+    onScrub: (Long?) -> Unit,
     onPlayPause: () -> Unit,
     onSeek: (Long) -> Unit,
     onSeekBy: (Int) -> Unit,
@@ -486,6 +513,18 @@ private fun VideoControls(
     val dur = player.durationMs.coerceAtLeast(1)
     val trackColor = MaterialTheme.colorScheme.primary
     Column {
+        val dragAt = dragging
+        if (dragAt != null && scrubFrame != null) {
+            Box(Modifier.fillMaxWidth()) {
+                Image(
+                    scrubFrame.asImageBitmap(), null, contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .align(BiasAlignment(dragAt * 2 - 1, 0f))
+                        .size(SCRUB_W, SCRUB_H)
+                        .border(2.dp, Color.White, MaterialTheme.shapes.small),
+                )
+            }
+        }
         Box {
             // Highlights and the trim range, drawn under the slider track.
             Canvas(Modifier.fillMaxWidth().height(40.dp).padding(horizontal = 10.dp)) {
@@ -502,8 +541,8 @@ private fun VideoControls(
             }
             Slider(
                 value = dragging ?: (player.positionMs.toFloat() / dur),
-                onValueChange = { dragging = it },
-                onValueChangeFinished = { dragging?.let { onSeek((it * dur).toLong()) }; dragging = null },
+                onValueChange = { dragging = it; onScrub((it * dur).toLong()) },
+                onValueChangeFinished = { dragging?.let { onSeek((it * dur).toLong()) }; dragging = null; onScrub(null) },
                 colors = SliderDefaults.colors(inactiveTrackColor = Color.White.copy(alpha = 0.3f)),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -521,5 +560,10 @@ private fun VideoControls(
         }
     }
 }
+
+private val SCRUB_W = 128.dp
+private val SCRUB_H = 72.dp
+private const val MIN_SCRUB_MS = 6_000L
+private const val SCRUB_GRID_CELLS = 12
 
 private fun mmss(ms: Long): String { val s = ms / 1000; return "%d:%02d".format(s / 60, s % 60) }
