@@ -27,6 +27,7 @@ class UltimateActivity : ComponentActivity() {
         val graph = AppGraph.get(this)
         if (savedInstanceState == null) {
             Logs.line("UltimateOsmo $packageName started")
+            Logs.selfTestDuml()
             readTestHooks(intent)
             Shortcuts.refresh(this)
         }
