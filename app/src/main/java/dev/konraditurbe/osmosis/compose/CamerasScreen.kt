@@ -97,6 +97,8 @@ fun CamerasScreen(
     var confirmForget by remember { mutableStateOf<CameraEntry?>(null) }
     var pendingGps by remember { mutableStateOf<CameraEntry?>(null) }
     var askBluetooth by remember { mutableStateOf(false) }
+    var confirmStopStream by remember { mutableStateOf<CameraEntry?>(null) }
+    var rtmpForm by remember { mutableStateOf<CamerasEffect.ShowRtmpForm?>(null) }
 
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
         val gps = pendingGps
@@ -122,6 +124,8 @@ fun CamerasScreen(
                 CamerasEffect.EnableBluetooth -> askBluetooth = true
                 is CamerasEffect.ConfirmUnrecognized -> confirmUnrecognized = e.entry
                 CamerasEffect.OpenConnection -> onOpenConnection()
+                is CamerasEffect.ConfirmStopStreamForGps -> confirmStopStream = e.entry
+                is CamerasEffect.ShowRtmpForm -> rtmpForm = e
             }
         }
     }
@@ -188,10 +192,15 @@ fun CamerasScreen(
                 items(state.cameras, key = { it.mac }) { entry ->
                     CameraCard(
                         entry = entry,
-                        live = (state.lock as? LockState.Gps)?.cameraName?.let { it == entry.name } == true,
+                        live = when (val l = state.lock) {
+                            is LockState.Gps -> l.cameraName != null && l.cameraName == entry.name
+                            is LockState.Rtmp -> l.mac == entry.mac
+                            null -> false
+                        },
                         locked = state.lock != null,
                         onConnect = { vm.connect(entry, confirmed = false) },
                         onGps = { vm.startGps(entry) },
+                        onStream = { vm.openRtmp(entry) },
                         onForget = { confirmForget = entry },
                         modifier = Modifier.animateItem(),
                     )
@@ -211,6 +220,28 @@ fun CamerasScreen(
                 }
             },
             dismissButton = { TextButton(onClick = { confirmUnrecognized = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    confirmStopStream?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { confirmStopStream = null },
+            title = { Text(stringResource(R.string.rtmp_stop_for_gps_title)) },
+            text = { Text(stringResource(R.string.rtmp_stop_for_gps_message)) },
+            confirmButton = {
+                TextButton(onClick = { confirmStopStream = null; vm.startGps(entry, stopStream = true) }) {
+                    Text(stringResource(R.string.rtmp_stop_button))
+                }
+            },
+            dismissButton = { TextButton(onClick = { confirmStopStream = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    rtmpForm?.let { f ->
+        RtmpDialog(
+            cameraName = f.entry.name ?: f.entry.mac,
+            initial = f.form,
+            eisSupported = f.eisSupported,
+            onDismiss = { rtmpForm = null },
+            onStart = { form -> if (vm.startRtmp(f.entry, form)) rtmpForm = null },
         )
     }
     confirmForget?.let { entry ->
@@ -252,10 +283,16 @@ private fun LockBanner(lock: LockState, onStop: () -> Unit) {
             if (lock.active) stringResource(R.string.gps_sync_active_banner, who) to StatusColors.live
             else stringResource(R.string.gps_sync_connecting_banner, who) to StatusColors.warn
         }
+        is LockState.Rtmp -> {
+            if (lock.streaming) {
+                stringResource(R.string.uo_rtmp_live, lock.cameraName, lock.host) +
+                    (if (lock.battery in 0..100) "\n" + stringResource(R.string.rtmp_battery, lock.battery) else "") to StatusColors.live
+            } else stringResource(R.string.uo_rtmp_starting, lock.cameraName, lock.step) to StatusColors.warn
+        }
     }
     Card(colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.16f))) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.SatelliteAlt, contentDescription = null, tint = color)
+            Icon(if (lock is LockState.Rtmp) Icons.Outlined.LiveTv else Icons.Outlined.SatelliteAlt, contentDescription = null, tint = color)
             Spacer(Modifier.width(12.dp))
             Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             Button(onClick = onStop) { Text(stringResource(R.string.uo_stop)) }
@@ -311,6 +348,7 @@ private fun CameraCard(
     locked: Boolean,
     onConnect: () -> Unit,
     onGps: () -> Unit,
+    onStream: () -> Unit,
     onForget: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -362,7 +400,7 @@ private fun CameraCard(
                 }
                 val hasMenu = entry.model.gpsSync || entry.model.livestream || entry.saved
                 if (hasMenu) Box {
-                    IconButton(onClick = { menu = true }, enabled = !locked) {
+                    IconButton(onClick = { menu = true }) {
                         Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.uo_more_actions))
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -374,8 +412,7 @@ private fun CameraCard(
                         if (entry.model.livestream) DropdownMenuItem(
                             text = { Text(stringResource(R.string.uo_action_stream)) },
                             leadingIcon = { Icon(Icons.Outlined.LiveTv, null) },
-                            enabled = false, // RTMP moves to the new interface in phase 4
-                            onClick = { menu = false },
+                            onClick = { menu = false; onStream() },
                         )
                         if (entry.saved) DropdownMenuItem(
                             text = { Text(stringResource(R.string.uo_action_forget)) },
