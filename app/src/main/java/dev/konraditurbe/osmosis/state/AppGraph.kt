@@ -17,7 +17,7 @@ class AppGraph private constructor(val context: Context) {
     val scan = ScanRepository(savedCameras)
     val connection = ConnectionController(context, prefs, savedCameras, http)
     val settings = SettingsRepository(context, prefs)
-    val live = LiveServicesRepository(context)
+    val live = LiveServicesRepository(context, prefs)
     val thumbnails = ThumbnailLoader(http)
     val downloads = DownloadQueue(context, http, connection)
 
