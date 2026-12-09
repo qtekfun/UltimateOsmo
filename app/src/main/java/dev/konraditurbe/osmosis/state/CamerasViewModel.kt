@@ -8,7 +8,10 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import android.net.wifi.WifiManager
 import dev.konraditurbe.osmosis.R
+import dev.konraditurbe.osmosis.ble.CameraModel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +33,8 @@ sealed interface CamerasEffect {
     data object EnableBluetooth : CamerasEffect
     data class ConfirmUnrecognized(val entry: CameraEntry) : CamerasEffect
     data object OpenConnection : CamerasEffect
+    data class ConfirmStopStreamForGps(val entry: CameraEntry) : CamerasEffect
+    data class ShowRtmpForm(val entry: CameraEntry, val form: RtmpForm, val eisSupported: Boolean) : CamerasEffect
 }
 
 /** The camera list (home). upstream: MainActivity's selector, its row actions and the lock banner. */
@@ -57,6 +62,10 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         connection.onCameraSaved = { scan.rebuild(); Shortcuts.refresh(app) }
+        // The stream released the link: say how it ended and rescan so the camera shows in range again.
+        viewModelScope.launch {
+            live.rtmpEnded.collect { reason -> send(CamerasEffect.Message(R.string.uo_plain, reason)); scan() }
+        }
     }
 
     private fun send(e: CamerasEffect) { _effects.trySend(e) }
@@ -88,6 +97,7 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     /** upstream: MainActivity.onCamRowClick + onCameraChosen's checks */
     fun connect(entry: CameraEntry, confirmed: Boolean) {
         if (live.gpsLocked) { send(CamerasEffect.Message(R.string.gps_active_select_blocked)); return }
+        if (live.rtmpActive) { send(CamerasEffect.Message(R.string.rtmp_stop_first)); return }
         val device = entry.device ?: run {
             send(CamerasEffect.Message(R.string.camera_not_in_range, entry.name ?: entry.mac)); return
         }
@@ -112,12 +122,14 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** upstream: MainActivity.onCamRowGps + startGpsMode */
-    fun startGps(entry: CameraEntry) {
+    fun startGps(entry: CameraEntry, stopStream: Boolean = false) {
         if (!entry.model.gpsSync) return
         if (live.gpsLocked) { send(CamerasEffect.Message(R.string.gps_active_select_blocked)); return }
         if (entry.device == null && !entry.saved) {
             send(CamerasEffect.Message(R.string.camera_not_in_range, entry.name ?: entry.mac)); return
         }
+        // A livestream holds the BLE link GPS sync needs: starting GPS ends it, so ask first.
+        if (live.rtmpActive && !stopStream) { send(CamerasEffect.ConfirmStopStreamForGps(entry)); return }
         val need = mutableListOf(Manifest.permission.ACCESS_FINE_LOCATION)
         if (Build.VERSION.SDK_INT >= 33) need.add(Manifest.permission.POST_NOTIFICATIONS)
         val miss = missing(need)
@@ -129,6 +141,36 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun stopLock() = live.stop()
+
+    /** upstream: MainActivity.onCamRowLivestream */
+    fun openRtmp(entry: CameraEntry) {
+        if (!entry.model.livestream) return
+        if (live.gpsLocked) { send(CamerasEffect.Message(R.string.gps_active_select_blocked)); return }
+        if (live.rtmpActive) { send(CamerasEffect.Message(R.string.rtmp_stop_first)); return }
+        if (entry.device == null) { send(CamerasEffect.Message(R.string.camera_not_in_range, entry.name ?: entry.mac)); return }
+        send(CamerasEffect.ShowRtmpForm(entry, live.savedForm(currentSsid()), entry.model.djiStreamType != CameraModel.DJI_TYPE_NONE))
+    }
+
+    /** Validates like upstream's dialog; false keeps the form open. upstream: promptRtmp + startRtmp */
+    fun startRtmp(entry: CameraEntry, form: RtmpForm): Boolean {
+        val f = form.copy(url = form.url.trim(), ssid = form.ssid.trim())
+        if (f.url.isEmpty()) { send(CamerasEffect.Message(R.string.rtmp_need_url)); return false }
+        if (f.ssid.isEmpty()) { send(CamerasEffect.Message(R.string.rtmp_need_ssid)); return false }
+        val device = entry.device ?: run { send(CamerasEffect.Message(R.string.camera_not_in_range, entry.name ?: entry.mac)); return false }
+        // The camera leaves its own AP to join the network, so any browse session goes first.
+        scan.stop()
+        connection.disconnect()
+        val app = getApplication<Application>()
+        live.startRtmp(device, entry.name ?: entry.mac, entry.model, f, connection.pinOverride, app.getString(R.string.rtmp_starting, f.ssid))
+        return true
+    }
+
+    /** The phone's current SSID, to save typing. Blank when it can't be read. upstream: currentSsid */
+    @Suppress("DEPRECATION")
+    private fun currentSsid(): String = try {
+        getApplication<Application>().getSystemService(WifiManager::class.java)?.connectionInfo?.ssid
+            ?.removeSurrounding("\"")?.takeIf { it != "<unknown ssid>" }.orEmpty()
+    } catch (_: SecurityException) { "" }
 
     override fun onCleared() {
         scan.stop()

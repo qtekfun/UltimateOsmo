@@ -141,7 +141,8 @@ class ConnectionController(
 
     // upstream: MainActivity fields — pairing and offload state.
     private var pairPin = "osmo"
-    private var pinOverride: String? = null
+    var pinOverride: String? = null
+        private set
     private var noJoin = false
     private var bleDroneSerial: Pair<ByteArray, Int>? = null
     private var offloadMode = false
