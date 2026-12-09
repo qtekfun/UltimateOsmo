@@ -10,4 +10,7 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 - New interface in Jetpack Compose and Material 3, with dynamic color and light and dark themes.
 - Cameras screen: one card per camera, connect button, pull to refresh, menu for GPS sync and forgetting a camera.
 - Connection as steps (Bluetooth, pairing, camera Wi‑Fi, reading content) with an error card and its action for each failure; "network blocked" opens the app settings (GrapheneOS Network permission).
+- Gallery: grid with day headers, filters (all, photos, videos, favorites), downloaded and queued badges, selection by long press, drag or whole day, favorite and delete in bulk, older media loaded while scrolling.
+- Downloads sheet: per-file and total progress, speed, pause, resume, cancel, retry and a summary; waits for the camera Wi‑Fi to come back.
+- Viewer: swipe between items, pinch and double-tap zoom, video playback with highlights, trim, frame capture, burst frames, RAW or WAV companion offer, details, share and edit of the saved copy.
 - Settings: theme, colors from wallpaper, save and share logs, downloads folder, about and credits.

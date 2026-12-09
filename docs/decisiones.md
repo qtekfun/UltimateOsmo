@@ -14,6 +14,12 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D21 | Livestream RTMP visible en el menú pero desactivado hasta la Fase 4 | El formulario RTMP es parte de la Fase 4; mientras, la interfaz antigua sigue en el APK pero sin lanzador |
 | D22 | Ganchos de prueba soportados: `pin`, `nojoin` y el atajo de cámara. `autoscan`, `wifi`, `offload`, `pageforce`, `pagesize`, `pageauto`, `nowriterefresh` quedan para la Fase 4 | Solo afectan a pruebas con `adb` |
 | D23 | Batería y almacenamiento en la tarjeta de cámara: todavía no | Solo se conocen con la cámara conectada; se guardará el último estado conocido en la Fase 2 |
+| D25 | La cola de descargas llama a `MediaDownloader.run` con un archivo cada vez | Permite pausar, cancelar y reintentar sin tocar el motor. Pausar y cancelar actúan al terminar el archivo en curso; el parcial queda reanudable |
+| D26 | Selección y cola separadas: «Descargar (n)» pone en cola lo seleccionado y empieza ya | Upstream usa la selección como cola. Separarlo deja seguir navegando y seleccionando mientras descarga |
+| D27 | Si cae el Wi‑Fi de la cámara la cola se pausa sola y reintenta los fallidos al reconectar | Igual que `maybeResumeAfterRejoin` de upstream, pero visible en la hoja de descargas |
+| D28 | El visor recorre la lista filtrada que había al abrirlo; las ráfagas y grabaciones en bucle se ven con una tira de fotogramas | Equivale al deslizar de `MediaPreviewActivity` |
+| D29 | El visor sigue usando `VideoView` (MediaPlayer), sin ExoPlayer | Es lo que usa upstream y no añade dependencias. Las miniaturas al arrastrar la barra (`ScrubFrames`) quedan pendientes |
+| D30 | Al cerrar la sesión con la cámara, lo que quedaba en cola pasa a «fallido» para reintentarlo después | Upstream perdía la cola |
 | D24 | Los textos de la interfaz están en `values*/strings_ultimate.xml` con prefijo `uo_`; de, uk y zh‑rCN usan el inglés hasta traducirse | Conflictos mínimos con upstream |
 
 ## Dudas abiertas
