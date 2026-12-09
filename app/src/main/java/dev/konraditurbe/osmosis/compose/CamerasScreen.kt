@@ -79,6 +79,7 @@ import dev.konraditurbe.osmosis.state.CameraEntry
 import dev.konraditurbe.osmosis.state.CamerasEffect
 import dev.konraditurbe.osmosis.state.CamerasViewModel
 import dev.konraditurbe.osmosis.state.ConnectionIssue
+import dev.konraditurbe.osmosis.state.LastStatus
 import dev.konraditurbe.osmosis.state.LockState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -199,6 +200,7 @@ fun CamerasScreen(
                         },
                         locked = state.lock != null,
                         onConnect = { vm.connect(entry, confirmed = false) },
+                        last = state.lastStatus[entry.mac],
                         onGps = { vm.startGps(entry) },
                         onStream = { vm.openRtmp(entry) },
                         onForget = { confirmForget = entry },
@@ -347,6 +349,7 @@ private fun CameraCard(
     live: Boolean,
     locked: Boolean,
     onConnect: () -> Unit,
+    last: LastStatus?,
     onGps: () -> Unit,
     onStream: () -> Unit,
     onForget: () -> Unit,
@@ -420,6 +423,18 @@ private fun CameraCard(
                             onClick = { menu = false; onForget() },
                         )
                     }
+                }
+            }
+            // What the camera said last time; D23.
+            if (last != null) {
+                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    StatusChips(last.status, Modifier.weight(1f, fill = false))
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        android.text.format.DateUtils.getRelativeTimeSpanString(last.atMillis).toString(),
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
             Spacer(Modifier.height(16.dp))

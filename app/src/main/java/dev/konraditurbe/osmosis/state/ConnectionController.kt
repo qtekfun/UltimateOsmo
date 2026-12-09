@@ -115,6 +115,9 @@ class ConnectionController(
     private val _status = MutableStateFlow(CameraStatus())
     val status: StateFlow<CameraStatus> = _status.asStateFlow()
 
+    /** Every status push, with the camera's address (to remember it for the camera card). */
+    var onStatusFor: ((String, CameraStatus) -> Unit)? = null
+
     /** Called on the main thread after a camera connected and was saved (refresh shortcuts, the list…). */
     var onCameraSaved: (() -> Unit)? = null
 
@@ -459,7 +462,7 @@ class ConnectionController(
                 val c: MediaSession =
                     if (m.isDrone) DroneSession(Logs::line, m.datalinkPort, bleDroneSerial)
                     else CameraSession(Logs::line, m.datalinkPort, m.tcpPoke)
-                c.onStatus = { s -> _status.value = s }
+                c.onStatus = { s -> _status.value = s; onStatusFor?.invoke(currentAddress.orEmpty(), s) }
                 c.onFetchProgress = { fp -> setProgress(60 + fp * 38 / 100) }
                 pendingSession = c
                 val f = runCatching { c.fetchFileList(CAMERA_IP) }

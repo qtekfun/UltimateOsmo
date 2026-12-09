@@ -13,7 +13,7 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D20 | Nuevo error «No se puede contactar con la cámara» si el BLE cae antes de emparejar | Upstream solo ocultaba la barra de progreso |
 | D21 | ~~Livestream RTMP desactivado hasta la Fase 4~~ Hecho: formulario, banner con progreso, batería y botón Parar | El formulario RTMP es parte de la Fase 4; mientras, la interfaz antigua sigue en el APK pero sin lanzador |
 | D22 | Todos los ganchos de prueba de upstream con los mismos nombres (`pin`, `nojoin`, `autoscan`, `wifi`, `offload`/`pick`, `pageforce`, `pagesize`, `pageauto`, `nowriterefresh`) y el atajo de cámara, en `state/TestHooks.kt`. `autoscan` no hace nada porque la pantalla de cámaras ya busca al abrirse | Solo afectan a pruebas con `adb` |
-| D23 | Batería y almacenamiento en la tarjeta de cámara: todavía no | Solo se conocen con la cámara conectada; se guardará el último estado conocido en la Fase 2 |
+| D23 | La tarjeta de cámara muestra la última batería y almacenamiento conocidos, con «hace X» | Se guardan en `uo_last_<mac>` (prefs) en cada aviso de estado; se borran al olvidar la cámara |
 | D25 | La cola de descargas llama a `MediaDownloader.run` con un archivo cada vez | Permite pausar, cancelar y reintentar sin tocar el motor. Pausar y cancelar actúan al terminar el archivo en curso; el parcial queda reanudable |
 | D26 | Selección y cola separadas: «Descargar (n)» pone en cola lo seleccionado y empieza ya | Upstream usa la selección como cola. Separarlo deja seguir navegando y seleccionando mientras descarga |
 | D27 | Si cae el Wi‑Fi de la cámara la cola se pausa sola y reintenta los fallidos al reconectar | Igual que `maybeResumeAfterRejoin` de upstream, pero visible en la hoja de descargas |

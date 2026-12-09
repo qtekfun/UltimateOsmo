@@ -24,6 +24,7 @@ data class CamerasUiState(
     val scanning: Boolean = false,
     val lock: LockState? = null,
     val connection: ConnectionState = ConnectionState(),
+    val lastStatus: Map<String, LastStatus> = emptyMap(),
 )
 
 /** One-shot things the camera screen has to do. */
@@ -50,8 +51,8 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     /** A shortcut asked for this camera: connect as soon as the scan sees it. upstream: autoPickMac */
     private var autoPickMac: String? = null
 
-    val state: StateFlow<CamerasUiState> = combine(scan.state, live.lock, connection.state) { s, lock, conn ->
-        CamerasUiState(s.cameras, s.scanning, lock, conn)
+    val state: StateFlow<CamerasUiState> = combine(scan.state, live.lock, connection.state, graph.lastStatus.all) { s, lock, conn, last ->
+        CamerasUiState(s.cameras, s.scanning, lock, conn, last)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), CamerasUiState())
 
     init {
@@ -129,6 +130,7 @@ class CamerasViewModel(app: Application) : AndroidViewModel(app) {
     /** upstream: MainActivity.forgetCamera */
     fun forget(entry: CameraEntry) {
         graph.savedCameras.remove(entry.mac)
+        graph.lastStatus.remove(entry.mac)
         graph.prefs.edit().remove("pass_${entry.mac}").apply()
         Logs.line("Forgot ${entry.name ?: entry.mac}")
         Shortcuts.refresh(getApplication())
