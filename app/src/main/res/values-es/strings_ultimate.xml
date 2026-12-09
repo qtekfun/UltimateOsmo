@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UltimateOsmo strings. Kept apart from upstream's strings.xml so merges do not collide.
+     de, uk and zh-rCN fall back to English until they are translated. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+
+    <!-- Cameras -->
+    <string name="uo_cameras">Cámaras</string>
+    <string name="uo_settings">Ajustes</string>
+    <string name="uo_search">Buscar</string>
+    <string name="uo_searching">Buscando cámaras…</string>
+    <string name="uo_no_cameras_title">Aún no hay cámaras</string>
+    <string name="uo_no_cameras_body">Enciende la cámara, acércala y desliza hacia abajo para buscar.</string>
+    <string name="uo_connect">Conectar</string>
+    <string name="uo_new">Nueva</string>
+    <string name="uo_in_range">Al alcance</string>
+    <string name="uo_not_in_range">Fuera de alcance</string>
+    <string name="uo_untested_model">Modelo no probado</string>
+    <string name="uo_more_actions">Más acciones</string>
+    <string name="uo_action_gps">Sincronizar GPS</string>
+    <string name="uo_action_stream">Emisión en directo (RTMP)</string>
+    <string name="uo_action_forget">Olvidar cámara</string>
+    <string name="uo_stop">Detener</string>
+    <string name="uo_bluetooth_off_title">El Bluetooth está desactivado</string>
+    <string name="uo_bluetooth_off_body">Las cámaras se encuentran y se emparejan por Bluetooth.</string>
+    <string name="uo_turn_on">Activar</string>
+
+    <!-- Connection -->
+    <string name="uo_connecting_to">Conectando con %1$s</string>
+    <string name="uo_step_bluetooth">Bluetooth</string>
+    <string name="uo_step_bluetooth_desc">Conectando con la cámara</string>
+    <string name="uo_step_pairing">Emparejar</string>
+    <string name="uo_step_pairing_desc">Pidiendo permiso a la cámara</string>
+    <string name="uo_step_approve">Aprueba la conexión en la pantalla de la cámara</string>
+    <string name="uo_step_wifi">Wi‑Fi de la cámara</string>
+    <string name="uo_step_wifi_desc">Android te pedirá que te unas a la red de la cámara</string>
+    <string name="uo_step_reading">Leyendo contenido</string>
+    <string name="uo_step_reading_desc">Listando fotos y vídeos</string>
+    <string name="uo_try_again">Reintentar</string>
+    <string name="uo_back_to_cameras">Volver a cámaras</string>
+    <string name="uo_password">Contraseña</string>
+    <string name="uo_show_password">Mostrar contraseña</string>
+    <string name="uo_hide_password">Ocultar contraseña</string>
+
+    <string name="uo_err_ble_title">No se puede contactar con la cámara</string>
+    <string name="uo_err_ble_body">Asegúrate de que esté encendida y cerca del móvil, y vuelve a intentarlo.</string>
+    <string name="uo_err_not_activated_title">Esta cámara no está activada</string>
+    <string name="uo_err_not_activated_body">Una cámara nueva mantiene su Wi‑Fi apagado hasta que se activa una vez con la app DJI Mimo. Después, UltimateOsmo funciona sin Mimo, sin cuenta y sin internet.</string>
+    <string name="uo_err_password_title">Contraseña del Wi‑Fi de la cámara</string>
+    <string name="uo_err_password_body">La cámara no ha compartido su contraseña. Escribe la que aparece en sus ajustes de Wi‑Fi para %1$s.</string>
+    <string name="uo_err_join_title">No se pudo unir a %1$s</string>
+    <string name="uo_err_join_body">Revisa la contraseña y vuelve a intentarlo. Si Android te pidió unirte y lo cancelaste, simplemente reintenta.</string>
+    <string name="uo_err_join_wpa_body">Fallaron WPA3 y WPA2, así que la contraseña probablemente es correcta: este móvil no puede unirse con el tipo de seguridad Wi‑Fi de esta cámara. Vuelve a intentarlo o prueba con otro móvil.</string>
+    <string name="uo_err_wifi_off_title">El Wi‑Fi está desactivado</string>
+    <string name="uo_err_wifi_off_body">El móvil necesita el Wi‑Fi activado para unirse a la red propia de la cámara. No usará tu internet.</string>
+    <string name="uo_turn_on_wifi">Activar Wi‑Fi</string>
+    <string name="uo_err_blocked_title">La app no puede usar la red</string>
+    <string name="uo_err_blocked_body">El móvil se ha unido a %1$s, pero Android no deja que UltimateOsmo la use. En GrapheneOS, activa el permiso «Red» de esta app. Una VPN, el DNS privado o una app de cortafuegos también pueden bloquearla.</string>
+    <string name="uo_err_blocked_vpn">Hay una VPN activa en este móvil.</string>
+    <string name="uo_open_app_settings">Abrir ajustes de la app</string>
+    <string name="uo_err_unreachable_title">La cámara no respondió</string>
+    <string name="uo_err_unreachable_body">El móvil se ha unido al Wi‑Fi de la cámara, pero la cámara no responde. Apágala y enciéndela de nuevo, y reintenta.</string>
+    <string name="uo_err_link_lost_title">Conexión perdida</string>
+    <string name="uo_err_link_lost_body">La cámara ha cerrado la conexión. Puede que se haya puesto en reposo o que se haya quedado sin batería.</string>
+    <string name="uo_unrecognized_title">Modelo no reconocido</string>
+    <string name="uo_unrecognized_body">%1$s no está en la lista de modelos conocidos. La app puede intentarlo con ajustes genéricos, que quizá no funcionen.</string>
+    <string name="uo_connect_anyway">Conectar igualmente</string>
+
+    <!-- Gallery -->
+    <plurals name="uo_files">
+        <item quantity="one">%d archivo</item>
+        <item quantity="many">%d archivos</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <string name="uo_disconnect">Desconectar</string>
+    <string name="uo_gallery_empty">No hay fotos ni vídeos en esta cámara.</string>
+
+    <!-- Settings -->
+    <string name="uo_theme">Tema</string>
+    <string name="uo_theme_system">Sistema</string>
+    <string name="uo_theme_light">Claro</string>
+    <string name="uo_theme_dark">Oscuro</string>
+    <string name="uo_dynamic_color">Colores del fondo de pantalla</string>
+    <string name="uo_save_logs">Guardar registros</string>
+    <string name="uo_save_logs_desc">Escribe un archivo de registro para compartir cuando algo falle</string>
+    <string name="uo_downloads_folder">Descargas</string>
+    <string name="uo_downloads_folder_desc">Movies/Osmosis, Pictures/Osmosis y Download/Osmosis. Los archivos ya guardados se omiten.</string>
+    <string name="uo_about">Acerca de</string>
+    <string name="uo_about_body">UltimateOsmo es un cliente libre para cámaras DJI Osmo, sin cuenta y sin internet. Es una bifurcación de Osmosis, de Konrad Iturbe, cuyo motor de cámara usa sin cambios.</string>
+    <string name="uo_license">Licencia MIT. Osmosis © 2026 Konrad Iturbe.</string>
+    <string name="uo_source">Código fuente</string>
+    <string name="uo_osmosis">Osmosis, la app original</string>
+    <string name="uo_version">Versión %1$s</string>
+    <string name="uo_back">Atrás</string>
+</resources>
