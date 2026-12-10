@@ -35,6 +35,10 @@ jobs:
       - name: Check and build
         run: ./gradlew check assembleDebug
 
+      # No Play Services, Firebase, analytics or crash reporting, in the dependencies or in the APK.
+      - name: Check forbidden dependencies
+        run: scripts/check-forbidden.sh app/build/outputs/apk/debug/*.apk
+
       # The debug APK of every PR, for testing on a real camera.
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -51,4 +55,33 @@ jobs:
           path: |
             app/build/reports/
             build/reports/
+          retention-days: 14
+
+  # F-Droid can only ship our signed APK if it rebuilds the same bytes from the source.
+  reproducible:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Build the release twice and compare
+        run: scripts/check-reproducible.sh "$RUNNER_TEMP/repro"
+
+      - name: Upload both builds
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unreproducible-apks
+          path: |
+            ${{ runner.temp }}/repro/first.apk
+            ${{ runner.temp }}/repro/second.apk
           retention-days: 14

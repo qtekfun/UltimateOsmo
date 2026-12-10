@@ -25,7 +25,8 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 | D33 | El PR de Dependabot que toca los workflows no se fusiona solo | Cambiar CI necesita tu visto bueno |
 | D24 | Los textos de la interfaz están en `values*/strings_ultimate.xml` con prefijo `uo_`; de, uk y zh‑rCN usan el inglés hasta traducirse | Conflictos mínimos con upstream |
 | D34 | Al retirar la interfaz antigua se recuperan dos detalles que faltaban: la ilustración del dron con el botón de encendido parpadeando al aprobar el emparejamiento, y en la Osmo Nano la línea de energía (voltaje, corriente, base) en los chips de estado | Paridad con `dialog_drone_approval` y `StatusPillView.powerLabel` |
-| D35 | El PR de Dependabot que sube Gradle 9, AGP 9 y Kotlin 2.5 no se fusiona | Es un salto de versión mayor, el CI falla con él y es la decisión abierta P6. Se retoma si respondes que sí a P6 |
+| D35 | El PR de Dependabot que sube Gradle 9, AGP 9 y Kotlin 2.5 no se fusiona | Es un salto de versión mayor, el CI falla con él y es la decisión abierta P6. Se retoma si respondes que sí a P6. El #12 es la misma subida y sigue el mismo criterio |
+| D36 | Pipelines añadidos: dependencias prohibidas (CI y release), build reproducible (CI), zizmor (workflows), y en la release `apksigner verify`, suma SHA-256 y atestación de procedencia | Pedido por el propietario. La release ya no usa la caché de Gradle y Dependabot espera 7 días antes de proponer una versión nueva, ambos por indicación de zizmor. Detalle en `RELEASING.md` |
 
 ## Dudas abiertas
 
