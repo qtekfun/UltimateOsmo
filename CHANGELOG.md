@@ -20,4 +20,4 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 - Camera cards show the last known battery and storage.
 - All upstream adb test hooks work in the new interface.
 - Drone pairing shows where the power button is, blinking; the Osmo Nano shows voltage, current and dock state.
-- Settings: theme, colors from wallpaper, save and share logs, downloads folder, about and credits.
+- Settings: theme, dynamic colors, save and share logs, downloads folder, about and credits.

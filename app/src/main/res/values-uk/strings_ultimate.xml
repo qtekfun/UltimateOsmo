@@ -126,7 +126,7 @@
     <string name="uo_theme_system">Системна</string>
     <string name="uo_theme_light">Світла</string>
     <string name="uo_theme_dark">Темна</string>
-    <string name="uo_dynamic_color">Кольори з шпалер</string>
+    <string name="uo_dynamic_color">Динамічні кольори</string>
     <string name="uo_save_logs">Зберігати журнали</string>
     <string name="uo_save_logs_desc">Записувати файл журналу, яким можна поділитися, коли щось не працює</string>
     <string name="uo_downloads_folder">Завантаження</string>

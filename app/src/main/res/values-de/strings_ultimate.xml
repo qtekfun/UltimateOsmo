@@ -124,7 +124,7 @@
     <string name="uo_theme_system">System</string>
     <string name="uo_theme_light">Hell</string>
     <string name="uo_theme_dark">Dunkel</string>
-    <string name="uo_dynamic_color">Farben aus dem Hintergrundbild</string>
+    <string name="uo_dynamic_color">Dynamische Farben</string>
     <string name="uo_save_logs">Protokolle speichern</string>
     <string name="uo_save_logs_desc">Eine Protokolldatei schreiben, die du bei Fehlern teilen kannst</string>
     <string name="uo_downloads_folder">Downloads</string>

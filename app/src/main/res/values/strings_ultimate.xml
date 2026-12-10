@@ -128,7 +128,7 @@
     <string name="uo_theme_system">System</string>
     <string name="uo_theme_light">Light</string>
     <string name="uo_theme_dark">Dark</string>
-    <string name="uo_dynamic_color">Colors from wallpaper</string>
+    <string name="uo_dynamic_color">Dynamic colors</string>
     <string name="uo_save_logs">Save logs</string>
     <string name="uo_save_logs_desc">Write a log file to share when something fails</string>
     <string name="uo_downloads_folder">Downloads</string>
