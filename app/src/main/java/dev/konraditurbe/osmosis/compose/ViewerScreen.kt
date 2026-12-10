@@ -1,5 +1,6 @@
 package dev.konraditurbe.osmosis.compose
 
+import dev.konraditurbe.osmosis.state.fmtBytes
 import androidx.compose.material3.rememberSliderState
 import android.content.Intent
 import android.graphics.Bitmap
@@ -314,8 +315,10 @@ private fun MediaPage(
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     val alreadySaved = downloaded && trim == null
                     val queued = lead.path in galleryState.queued
+                    val askNotifications = rememberAskNotifications()
                     Button(
                         onClick = {
+                            askNotifications()
                             gallery.download(lead, trim, if (isMember) shown else null)
                             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                             scope.launch {

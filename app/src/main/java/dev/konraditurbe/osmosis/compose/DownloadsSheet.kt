@@ -1,5 +1,6 @@
 package dev.konraditurbe.osmosis.compose
 
+import dev.konraditurbe.osmosis.state.fmtBytes
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.foundation.layout.Arrangement
@@ -154,10 +155,4 @@ private fun statusText(job: DownloadJob): String = when (job.status) {
     JobStatus.CANCELLED -> stringResource(R.string.uo_job_cancelled)
 } + if (job.trim != null) " · ✂" else ""
 
-fun fmtBytes(b: Long): String = when {
-    b >= 1_000_000_000 -> "%.2f GB".format(b / 1e9)
-    b >= 1_000_000 -> "%.1f MB".format(b / 1e6)
-    b >= 1_000 -> "%.0f KB".format(b / 1e3)
-    else -> "$b B"
-}
 

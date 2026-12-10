@@ -143,4 +143,8 @@
     <string name="uo_rtmp_url">RTMP address</string>
     <string name="uo_rtmp_starting">Livestream starting on %1$s: %2$s</string>
     <string name="uo_rtmp_live">Live from %1$s to %2$s</string>
+    <!-- Downloads notification (background downloads) -->
+    <string name="uo_notif_progress">Downloading %1$d of %2$d</string>
+    <string name="uo_notif_paused">Paused · %1$s</string>
+    <string name="uo_notif_done">Downloads finished</string>
 </resources>

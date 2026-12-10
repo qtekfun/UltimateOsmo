@@ -109,6 +109,7 @@ fun GalleryScreen(
     onOpen: (CameraFile) -> Unit,
     vm: GalleryViewModel = viewModel(),
 ) {
+    val askNotifications = rememberAskNotifications()
     val state by vm.state.collectAsStateWithLifecycle()
     val downloads by vm.downloads.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
@@ -173,7 +174,7 @@ fun GalleryScreen(
                     HorizontalFloatingToolbar(
                         expanded = true,
                         floatingActionButton = {
-                            FloatingToolbarDefaults.VibrantFloatingActionButton(onClick = { vm.downloadSelected(); showDownloads = true }) {
+                            FloatingToolbarDefaults.VibrantFloatingActionButton(onClick = { askNotifications(); vm.downloadSelected(); showDownloads = true }) {
                                 Icon(Icons.Outlined.Download, stringResource(R.string.uo_download_n, state.selection.size))
                             }
                         },

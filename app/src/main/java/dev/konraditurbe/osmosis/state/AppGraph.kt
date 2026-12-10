@@ -4,6 +4,9 @@ import android.annotation.SuppressLint
 import android.content.Context
 import dev.konraditurbe.osmosis.core.SavedCameras
 import dev.konraditurbe.osmosis.net.HttpClient
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 /**
  * The objects that live as long as the process: the BLE scan, the connection and its session.
@@ -22,7 +25,13 @@ class AppGraph private constructor(val context: Context) {
     val downloads = DownloadQueue(context, http, connection)
     val lastStatus = LastStatusStore(prefs)
 
-    init { connection.onStatusFor = lastStatus::save }
+    /** Work that lasts as long as the process (watchers, not jobs). */
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    init {
+        connection.onStatusFor = lastStatus::save
+        DownloadService.watch(context, downloads, scope)
+    }
 
     companion object {
         @SuppressLint("StaticFieldLeak") // application context only

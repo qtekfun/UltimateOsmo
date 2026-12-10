@@ -15,6 +15,7 @@
     <!-- R-SDK GPS sync: a location-typed foreground service streams phone GPS into the camera. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- WiFi: join the camera's AP (no internet) via WifiNetworkSpecifier. -->
@@ -50,6 +51,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- UltimateOsmo: keeps a download batch going in the background, with its progress notification. -->
+        <service
+            android:name=".state.DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <service
             android:name=".rsdk.GpsService"
             android:exported="false"

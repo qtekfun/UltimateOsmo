@@ -138,4 +138,8 @@
     <string name="uo_rtmp_url">Dirección RTMP</string>
     <string name="uo_rtmp_starting">Iniciando la emisión en %1$s: %2$s</string>
     <string name="uo_rtmp_live">En directo desde %1$s a %2$s</string>
+    <!-- Downloads notification (background downloads) -->
+    <string name="uo_notif_progress">Descargando %1$d de %2$d</string>
+    <string name="uo_notif_paused">En pausa · %1$s</string>
+    <string name="uo_notif_done">Descargas terminadas</string>
 </resources>
