@@ -4,6 +4,9 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Removed
+- The old View-based interface (MainActivity, MediaPreviewActivity) and the resources only it used.
+
 ### Added
 - Fork of Osmosis 1.6.1-rc1 (upstream commit 0de3bfc) as `com.qtekfun.ultimateosmo`.
 - Version derived from `appVersion`, release signing from environment variables, CI and release workflows.
@@ -16,4 +19,5 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 - RTMP livestream from a camera card: form with network, address, resolution, bitrate and stabilization; banner with progress, battery and stop.
 - Camera cards show the last known battery and storage.
 - All upstream adb test hooks work in the new interface.
+- Drone pairing shows where the power button is, blinking; the Osmo Nano shows voltage, current and dock state.
 - Settings: theme, colors from wallpaper, save and share logs, downloads folder, about and credits.
