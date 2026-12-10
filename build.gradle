@@ -3,7 +3,7 @@
 // buildserver runs JDK 21, which is why the old Gradle 7.5.1 toolchain had to go — it refused to
 // start on anything past JDK 19 and Debian trixie no longer packages an older JDK.
 plugins {
-    id 'com.android.application' version '8.13.2' apply false
-    id 'org.jetbrains.kotlin.android' version '2.4.21' apply false
-    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21' apply false
+    id 'com.android.application' version '9.5.3' apply false
+    id 'org.jetbrains.kotlin.android' version '2.5.0' apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.5.0' apply false
 }
