@@ -141,4 +141,8 @@
     <string name="uo_rtmp_url">Адреса RTMP</string>
     <string name="uo_rtmp_starting">Запуск трансляції на %1$s: %2$s</string>
     <string name="uo_rtmp_live">Наживо з %1$s на %2$s</string>
+    <!-- Downloads notification (background downloads) -->
+    <string name="uo_notif_progress">Завантаження %1$d з %2$d</string>
+    <string name="uo_notif_paused">Призупинено · %1$s</string>
+    <string name="uo_notif_done">Завантаження завершено</string>
 </resources>

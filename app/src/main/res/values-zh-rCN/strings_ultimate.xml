@@ -138,4 +138,8 @@
     <string name="uo_rtmp_url">RTMP 地址</string>
     <string name="uo_rtmp_starting">正在 %1$s 上启动直播：%2$s</string>
     <string name="uo_rtmp_live">正在从 %1$s 直播到 %2$s</string>
+    <!-- Downloads notification (background downloads) -->
+    <string name="uo_notif_progress">正在下载第 %1$d 个，共 %2$d 个</string>
+    <string name="uo_notif_paused">已暂停 · %1$s</string>
+    <string name="uo_notif_done">下载完成</string>
 </resources>
