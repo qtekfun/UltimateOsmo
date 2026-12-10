@@ -66,11 +66,6 @@
     <string name="uo_connect_anyway">Conectar igualmente</string>
 
     <!-- Gallery -->
-    <plurals name="uo_files">
-        <item quantity="one">%d archivo</item>
-        <item quantity="many">%d archivos</item>
-        <item quantity="other">%d archivos</item>
-    </plurals>
     <string name="uo_disconnect">Desconectar</string>
     <string name="uo_gallery_empty">No hay fotos ni vídeos en esta cámara.</string>
 

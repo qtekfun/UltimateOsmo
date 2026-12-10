@@ -88,7 +88,6 @@ dependencies {
     implementation 'androidx.activity:activity:1.9.3'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.10.0'
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
 
     // UltimateOsmo: Compose UI and its state layer.

@@ -64,12 +64,6 @@
     <string name="uo_connect_anyway">Усе одно підключити</string>
 
     <!-- Gallery -->
-    <plurals name="uo_files">
-        <item quantity="one">%d файл</item>
-        <item quantity="few">%d файли</item>
-        <item quantity="many">%d файлів</item>
-        <item quantity="other">%d файлу</item>
-    </plurals>
     <string name="uo_disconnect">Від’єднати</string>
     <string name="uo_filter_all">Усі</string>
     <string name="uo_filter_photos">Фото</string>

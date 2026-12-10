@@ -8,6 +8,18 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.expandVertically
 import androidx.compose.foundation.layout.Arrangement
@@ -197,6 +209,7 @@ private fun ApprovalCard(drone: Boolean) {
         Modifier.fillMaxWidth().padding(top = 12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
     ) {
+        if (drone) DronePowerArt()
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.TouchApp, contentDescription = null, modifier = Modifier.size(32.dp))
             Spacer(Modifier.width(12.dp))
@@ -205,6 +218,32 @@ private fun ApprovalCard(drone: Boolean) {
                 style = MaterialTheme.typography.bodyLarge,
             )
         }
+    }
+}
+
+/**
+ * The aircraft has no screen, so the picture says where to press. upstream: dialog_drone_approval and
+ * MainActivity.startPowerBlink — the rear view on a white plate (the linework is near-black) with the
+ * power button overlay pulsing like the aircraft's LEDs.
+ */
+@Composable
+private fun DronePowerArt() {
+    val blink by rememberInfiniteTransition(label = "power").animateFloat(
+        initialValue = 1f,
+        targetValue = 0.15f,
+        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "powerAlpha",
+    )
+    Box(Modifier.fillMaxWidth().background(Color.White).padding(vertical = 12.dp)) {
+        Image(
+            painterResource(R.drawable.mavic3_rear), contentDescription = null,
+            modifier = Modifier.fillMaxWidth().height(200.dp), contentScale = ContentScale.Fit,
+        )
+        Image(
+            painterResource(R.drawable.mavic3_power_face),
+            contentDescription = stringResource(R.string.drone_power_button_desc),
+            modifier = Modifier.fillMaxWidth().height(200.dp).alpha(blink), contentScale = ContentScale.Fit,
+        )
     }
 }
 
