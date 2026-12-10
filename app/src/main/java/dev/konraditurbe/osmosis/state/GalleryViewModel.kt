@@ -69,18 +69,10 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     private var sessionGen = -1
 
     val state: StateFlow<GalleryUiState> = combine(local, files, connection.status, downloads.state) { l, all, status, dls ->
-        val filtered = all.filter { f ->
-            when (l.filter) {
-                MediaFilter.ALL -> true
-                MediaFilter.PHOTOS -> !f.isVideo
-                MediaFilter.VIDEOS -> f.isVideo
-                MediaFilter.FAVORITES -> f.starred
-            }
-        }
         l.copy(
             status = status,
             totalFiles = all.size,
-            sections = filtered.groupBy { it.ymd }.map { (ymd, list) -> DaySection(ymd, list) },
+            sections = GalleryRules.sections(all, l.filter),
             queued = dls.jobs.filter { !it.finished }.mapTo(HashSet()) { it.key },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), GalleryUiState())
@@ -119,7 +111,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     // ---- Selection ---------------------------------------------------------------------------
 
     fun toggle(path: String) {
-        local.update { it.copy(selection = if (path in it.selection) it.selection - path else it.selection + path) }
+        local.update { it.copy(selection = GalleryRules.toggle(it.selection, path)) }
         send(GalleryEffect.Haptic)
     }
 
@@ -128,9 +120,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Select a whole day, or clear it if it is already fully selected. */
     fun toggleDay(section: DaySection) {
-        val paths = section.files.map { it.path }
-        val all = local.value.selection.containsAll(paths)
-        select(paths, !all)
+        local.update { it.copy(selection = GalleryRules.toggleDay(it.selection, section)) }
         send(GalleryEffect.Haptic)
     }
 
@@ -160,14 +150,14 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     fun favoriteSelected() {
         val picked = selectedFiles()
         if (picked.isEmpty()) return
-        val on = picked.any { !it.starred }
-        picked.filter { it.starred != on }.forEach { setFavorite(it, on) }
+        val (on, change) = GalleryRules.favoritePlan(picked)
+        change.forEach { setFavorite(it, on) }
         clearSelection()
     }
 
     fun setFavorite(f: CameraFile, on: Boolean) {
         val dl = connection.session.value?.datalink ?: run { send(GalleryEffect.Message(R.string.not_connected)); return }
-        val favHandle = if (f.opHandle != 0L) f.opHandle else f.cmdHandle
+        val favHandle = GalleryRules.favoriteHandle(f)
         if (favHandle == 0L) { send(GalleryEffect.Message(R.string.favorite_no_handle, f.name)); return }
         setStarred(f.path, on)
         cmdExec.execute {
@@ -181,8 +171,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
 
     /** What a delete of the selection would do: the files with a delete handle, and how many are skipped. */
     fun deletePlan(): Pair<List<CameraFile>, Int> {
-        val (deletable, skipped) = selectedFiles().partition { it.deletable }
-        return deletable to skipped.size
+        return GalleryRules.deletePlan(selectedFiles())
     }
 
     /** One 0x00/0x28 with every handle, as upstream (see runBulkDelete). */
@@ -222,12 +211,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
             val more = connection.fetchNextPage(s.datalink, s.model)
             if (more.isNotEmpty()) Logs.line("Loaded ${more.size} older (${files.value.size + more.size} total)")
             else Logs.line("No more media to load.")
-            files.update { list ->
-                (list + more).sortedWith(
-                    if (list.any { it.isIndexed }) compareByDescending<CameraFile> { it.mtimeEpoch }.thenByDescending { it.fileIndex }
-                    else compareByDescending<CameraFile> { it.timestamp }.thenByDescending { it.seq }
-                )
-            }
+            files.update { list -> GalleryRules.merge(list, more) }
             local.update { it.copy(loadingMore = false, moreAvailable = s.datalink.moreAvailable) }
             refreshDownloaded()
             if (TestHooks.pageAuto && s.datalink.moreAvailable) { kotlinx.coroutines.delay(400); loadMore() }
@@ -243,4 +227,47 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     override fun onCleared() {
         cmdExec.shutdown()
     }
+}
+
+/** The gallery's list and selection logic, as pure functions so it can be tested without a camera. */
+internal object GalleryRules {
+    fun matches(f: CameraFile, filter: MediaFilter) = when (filter) {
+        MediaFilter.ALL -> true
+        MediaFilter.PHOTOS -> !f.isVideo
+        MediaFilter.VIDEOS -> f.isVideo
+        MediaFilter.FAVORITES -> f.starred
+    }
+
+    /** The filtered files grouped by day, keeping the camera's order (newest first). */
+    fun sections(all: List<CameraFile>, filter: MediaFilter): List<DaySection> =
+        all.filter { matches(it, filter) }.groupBy { it.ymd }.map { (ymd, list) -> DaySection(ymd, list) }
+
+    fun toggle(selection: Set<String>, path: String) = if (path in selection) selection - path else selection + path
+
+    /** Select a whole day, or clear it when it is already fully selected. */
+    fun toggleDay(selection: Set<String>, day: DaySection): Set<String> {
+        val paths = day.files.map { it.path }
+        return if (selection.containsAll(paths)) selection - paths.toSet() else selection + paths
+    }
+
+    /** Favorite on when any picked file is not one yet, otherwise off; and the files that change. upstream: toggleFavorite */
+    fun favoritePlan(picked: List<CameraFile>): Pair<Boolean, List<CameraFile>> {
+        val on = picked.any { !it.starred }
+        return on to picked.filter { it.starred != on }
+    }
+
+    /** The handle a favorite write uses: the delete handle when there is one, else the fitted one. 0 = none. */
+    fun favoriteHandle(f: CameraFile) = if (f.opHandle != 0L) f.opHandle else f.cmdHandle
+
+    /** The files a delete can remove, and how many are skipped for lack of a handle. */
+    fun deletePlan(picked: List<CameraFile>): Pair<List<CameraFile>, Int> {
+        val (deletable, skipped) = picked.partition { it.deletable }
+        return deletable to skipped.size
+    }
+
+    /** An older page appended and the whole list sorted again, as upstream's loadMorePages. */
+    fun merge(list: List<CameraFile>, more: List<CameraFile>): List<CameraFile> = (list + more).sortedWith(
+        if (list.any { it.isIndexed }) compareByDescending<CameraFile> { it.mtimeEpoch }.thenByDescending { it.fileIndex }
+        else compareByDescending<CameraFile> { it.timestamp }.thenByDescending { it.seq }
+    )
 }

@@ -72,6 +72,11 @@ android {
         baseline = file("lint-baseline.xml")
     }
 
+    // Unit tests run on the JVM: android.util.Log and friends return defaults instead of throwing.
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21

@@ -181,13 +181,7 @@ class ConnectionController(
         this.noJoin = noJoin
     }
 
-    // upstream: MainActivity.activateStateName
-    private fun activateStateName(s: Int) = when (s) {
-        0 -> "not activated"; 1 -> "activated"; 2 -> "uninitialized"; 3 -> "factory activated"
-        0xFFFE -> "not supported"; else -> "unknown ($s)"
-    }
-
-    private fun saysNotActivated() = activateState == 0 || activateState == 2
+    private fun saysNotActivated() = ConnectionRules.saysNotActivated(activateState)
 
     // upstream: MainActivity.keepalive
     private val keepalive = object : Runnable {
@@ -265,7 +259,7 @@ class ConnectionController(
     /** The user dismissed a card that only informs (e.g. link lost). */
     fun clearIssue() = setIssue(null)
 
-    fun pillName() = "${currentModel.name} ${offloadSsid.substringAfterLast('-', "")}".trim()
+    fun pillName() = ConnectionRules.displayName(currentModel.name, offloadSsid)
 
     // ---- Connection flow -------------------------------------------------------------------------
 
@@ -335,7 +329,7 @@ class ConnectionController(
         main.postDelayed({
             if (offloadTriggered) return@postDelayed
             if (saysNotActivated()) {
-                Logs.line("Camera is ${activateStateName(activateState)} — it has never been activated, so it has no WiFi AP to join.")
+                Logs.line("Camera is ${ConnectionRules.activateStateName(activateState)} — it has never been activated, so it has no WiFi AP to join.")
                 setIssue(ConnectionIssue.NotActivated)
                 return@postDelayed
             }
@@ -347,14 +341,6 @@ class ConnectionController(
                 }
             }
         }, 4500)
-    }
-
-    // upstream: MainActivity.parseStatusPackString
-    private fun parseStatusPackString(p: ByteArray): String? {
-        if (p.size < 2) return null
-        val len = p[1].toInt() and 0xFF
-        if (2 + len > p.size) return null
-        return String(p, 2, len, Charsets.US_ASCII)
     }
 
     // upstream: MainActivity.maybeStartOffload
@@ -516,19 +502,17 @@ class ConnectionController(
             val bind = cameraBindFailure
             if (bind == null) {
                 Logs.line("No media listed: the camera never answered over Wi-Fi, so this says nothing about its card.")
-                setIssue(ConnectionIssue.Unreachable)
             } else {
                 Logs.line("No media listed: nothing reached the camera, because Android would not route this app " +
                     "over its network (${bind.describe()}).")
-                setIssue(ConnectionIssue.NetworkBlocked(offloadSsid, bind.vpnActive, bind.describe()))
             }
+            setIssue(ConnectionRules.unreachableIssue(offloadSsid, bind))
             return
         }
         currentAddress?.let { savedCameras.save(it, offloadSsid, currentModelId) }
         onCameraSaved?.invoke()
         if (files.isEmpty()) {
-            val st = _status.value
-            val usedMb = maxOf(st.sdTotalMb - st.sdFreeMb, 0) + maxOf(st.internalTotalMb - st.internalFreeMb, 0)
+            val usedMb = ConnectionRules.usedMb(_status.value)
             if (usedMb > EMPTY_LIST_USED_MB) {
                 Logs.line("No media listed, yet the camera reports ${usedMb / 1024} GB in use — the " +
                     "card may have been written by another camera, or may need formatting in this one.")
@@ -585,10 +569,7 @@ class ConnectionController(
     // upstream: MainActivity.onNotification
     override fun onNotification(sourceChar: java.util.UUID, raw: ByteArray, parsed: DjiMessage?) {
         if (parsed != null && parsed.flags == 0x40) {
-            val respTarget = ((parsed.target and 0xFF) shl 8) or ((parsed.target shr 8) and 0xFF)
-            val respType = (parsed.type and 0xFFFF00) or 0xC0
-            val respPayload = if (parsed.cmdSet == 0x00 && parsed.cmdId == 0x81) OsmoCommands.APP_DEVICE_INFO else parsed.payload
-            val resp = DjiMessage(respTarget, parsed.id, respType, respPayload).encode()
+            val resp = ConnectionRules.responseTo(parsed).encode()
             val ok = gattClient?.writeCommand(resp) ?: false
             val rk = (parsed.cmdSet shl 8) or parsed.cmdId
             if (synchronized(reqSeen) { reqSeen.add(rk) }) {
@@ -605,7 +586,7 @@ class ConnectionController(
             val p = parsed.payload
             when (parsed.cmdId) {
                 0x45 -> {
-                    val status = if (p.size >= 2) p[1].toInt() and 0xFF else -1
+                    val status = ConnectionRules.pairStatus(p)
                     if (status != lastPairStatus) {
                         lastPairStatus = status
                         val meaning = when (status) {
@@ -623,12 +604,12 @@ class ConnectionController(
                     onPaired()
                 }
                 0x47 -> Logs.line("WIFI <- 0x07/47 result  [${p.toHex()}]")
-                0x07 -> parseStatusPackString(p)?.takeIf { it.isNotEmpty() }?.let {
+                0x07 -> ConnectionRules.statusPackString(p)?.takeIf { it.isNotEmpty() }?.let {
                     main.post { offloadSsid = it }
                     Logs.line("WIFI <- 0x07/07 SSID = \"$it\"")
                 }
                 0x0E -> {
-                    val pass = parseStatusPackString(p)
+                    val pass = ConnectionRules.statusPackString(p)
                     if (!pass.isNullOrEmpty()) {
                         Logs.line("WIFI <- 0x07/0e password retrieved over BLE (${pass.length} chars)")
                         main.post {
@@ -644,13 +625,10 @@ class ConnectionController(
         }
 
         if (parsed != null && parsed.cmdSet == 0x00 && parsed.cmdId == 0x32) {
-            val p = parsed.payload
-            if (p.size >= 21 && p[0].toInt() == 0x33 && p[1].toInt() == 0x33) {
-                val st = p[20].toInt() and 0xFF
-                if (st != activateState) {
-                    activateState = st
-                    Logs.line("Activation state: ${activateStateName(st)}")
-                }
+            val st = ConnectionRules.activationState(parsed.payload)
+            if (st != null && st != activateState) {
+                activateState = st
+                Logs.line("Activation state: ${ConnectionRules.activateStateName(st)}")
             }
         }
 
@@ -708,4 +686,55 @@ private fun String.truncatePayload(): String {
     val hex = substring(idx + 8)
     val shown = if (hex.length > 64) hex.substring(0, 64) + "…(${hex.length / 2}B)" else hex
     return head + "payload=" + shown
+}
+
+/**
+ * The connection's protocol decisions, as pure functions so they can be tested without a camera.
+ * Each one is a piece of upstream's MainActivity, named in its comment.
+ */
+internal object ConnectionRules {
+    /**
+     * The answer to a request the camera sends (flags 0x40): target bytes swapped, same id, flags 0xC0,
+     * and the payload echoed, except the device-info query, which gets the app's own. upstream: onNotification
+     */
+    fun responseTo(req: DjiMessage): DjiMessage {
+        val target = ((req.target and 0xFF) shl 8) or ((req.target shr 8) and 0xFF)
+        val type = (req.type and 0xFFFF00) or 0xC0
+        val payload = if (req.cmdSet == 0x00 && req.cmdId == 0x81) OsmoCommands.APP_DEVICE_INFO else req.payload
+        return DjiMessage(target, req.id, type, payload)
+    }
+
+    /** A length-prefixed ASCII string (SSID, password) at byte 1. upstream: parseStatusPackString */
+    fun statusPackString(p: ByteArray): String? {
+        if (p.size < 2) return null
+        val len = p[1].toInt() and 0xFF
+        if (2 + len > p.size) return null
+        return String(p, 2, len, Charsets.US_ASCII)
+    }
+
+    /** The pairing status in a 0x07/0x45 reply: 0x01 already paired, 0x02 approval needed, -1 none. */
+    fun pairStatus(p: ByteArray) = if (p.size >= 2) p[1].toInt() and 0xFF else -1
+
+    /** The activation state in a 0x00/0x32 frame that starts with `33 33`, else null. */
+    fun activationState(p: ByteArray): Int? =
+        if (p.size >= 21 && p[0].toInt() == 0x33 && p[1].toInt() == 0x33) p[20].toInt() and 0xFF else null
+
+    // upstream: MainActivity.activateStateName
+    fun activateStateName(s: Int) = when (s) {
+        0 -> "not activated"; 1 -> "activated"; 2 -> "uninitialized"; 3 -> "factory activated"
+        0xFFFE -> "not supported"; else -> "unknown ($s)"
+    }
+
+    /** A camera that still needs DJI's activation: no Wi‑Fi credentials until it is done. */
+    fun saysNotActivated(state: Int) = state == 0 || state == 2
+
+    /** "Osmo Nano C2D8": the model and the SSID's suffix, which tells two cameras apart. upstream: pillName */
+    fun displayName(model: String, ssid: String) = "$model ${ssid.substringAfterLast('-', "")}".trim()
+
+    /** Space in use on the camera's stores, to tell an empty card from an unreadable one. */
+    fun usedMb(s: CameraStatus) = maxOf(s.sdTotalMb - s.sdFreeMb, 0) + maxOf(s.internalTotalMb - s.internalFreeMb, 0)
+
+    /** No answer over Wi‑Fi: Android refusing to route the app (a VPN, the Network permission) or the camera silent. upstream: reportUnreachable */
+    fun unreachableIssue(ssid: String, bind: BindFailure?): ConnectionIssue =
+        if (bind == null) ConnectionIssue.Unreachable else ConnectionIssue.NetworkBlocked(ssid, bind.vpnActive, bind.describe())
 }

@@ -89,44 +89,17 @@ class LiveServicesRepository(private val context: Context, private val prefs: Sh
     private var rtmp: RtmpStreamer? = null
     private var session = 0
 
-    fun savedForm(currentSsid: String): RtmpForm = RtmpForm(
-        url = prefs.getString("rtmp_url", "").orEmpty(),
-        ssid = prefs.getString("rtmp_ssid", currentSsid).orEmpty(),
-        psk = prefs.getString("rtmp_psk", "").orEmpty(),
-        resolution = prefs.getString("rtmp_res", DEFAULT_RESOLUTION).orEmpty(),
-        quality = prefs.getString("rtmp_quality", DEFAULT_QUALITY).orEmpty(),
-        eis = prefs.getString("rtmp_eis", "Off").orEmpty(),
-    )
+    fun savedForm(currentSsid: String): RtmpForm = loadForm(prefs, currentSsid)
 
     fun startRtmp(device: BluetoothDevice, name: String, model: CameraModel, form: RtmpForm, pinOverride: String?, startingStep: String) {
-        prefs.edit()
-            .putString("rtmp_url", form.url)
-            .putString("rtmp_ssid", form.ssid)
-            .putString("rtmp_psk", form.psk)
-            .putString("rtmp_res", form.resolution)
-            .putString("rtmp_quality", form.quality)
-            .putString("rtmp_eis", form.eis)
-            .apply()
-        val resolutionByte = OsmoCommands.STREAM_RESOLUTIONS[form.resolution] ?: 0x0A
-        val bitrateKbps = QUALITIES[form.quality] ?: 6000
-        val eisByte = if (model.djiStreamType == CameraModel.DJI_TYPE_NONE) null else OsmoCommands.STREAM_EIS[form.eis]
-        val host = form.url.substringAfter("//").substringBefore("/")
-        rtmp?.stop()
-        Logs.line("RTMP: $name -> \"${form.ssid}\", ${form.url.substringBefore('?')} @ ${bitrateKbps}kbps")
-        val settings = RtmpStreamer.StreamSettings(
-            ssid = form.ssid,
-            psk = form.psk,
-            url = form.url,
-            resolutionByte = resolutionByte,
-            bitrateKbps = bitrateKbps,
-            // Mimo exposes no frame-rate setting; 30 is its default and djictl's.
-            fpsByte = OsmoCommands.STREAM_FPS_30,
-            eisByte = eisByte,
-            action5Pro = model.djiStreamType == CameraModel.DJI_TYPE_ACTION5_PRO,
-            pin = pinOverride ?: model.pairingToken,
+        saveForm(prefs, form)
+        val settings = streamSettings(
+            form, model, pinOverride,
             identifier = if (model.isDrone) DronePairing.identifier(prefs) else DjiPairMessagePayload.DEFAULT_IDENTIFIER,
         )
-        _lock.value = LockState.Rtmp(streaming = false, cameraName = name, mac = device.address, host = host, step = startingStep)
+        rtmp?.stop()
+        Logs.line("RTMP: $name -> \"${form.ssid}\", ${form.url.substringBefore('?')} @ ${settings.bitrateKbps}kbps")
+        _lock.value = LockState.Rtmp(streaming = false, cameraName = name, mac = device.address, host = hostOf(form.url), step = startingStep)
         rtmp = RtmpStreamer(context, listenerFor(++session))
         Logs.line("RTMP: starting…")
         rtmp?.start(device, settings)
@@ -165,5 +138,44 @@ class LiveServicesRepository(private val context: Context, private val prefs: Sh
         )
         const val DEFAULT_RESOLUTION = "1080p"
         const val DEFAULT_QUALITY = "High — 6000 kbps"
+
+        /** The saved form, keys and defaults as upstream; the SSID defaults to the phone's current network. */
+        internal fun loadForm(prefs: SharedPreferences, currentSsid: String) = RtmpForm(
+            url = prefs.getString("rtmp_url", "").orEmpty(),
+            ssid = prefs.getString("rtmp_ssid", currentSsid).orEmpty(),
+            psk = prefs.getString("rtmp_psk", "").orEmpty(),
+            resolution = prefs.getString("rtmp_res", DEFAULT_RESOLUTION).orEmpty(),
+            quality = prefs.getString("rtmp_quality", DEFAULT_QUALITY).orEmpty(),
+            eis = prefs.getString("rtmp_eis", "Off").orEmpty(),
+        )
+
+        internal fun saveForm(prefs: SharedPreferences, form: RtmpForm) = prefs.edit()
+            .putString("rtmp_url", form.url)
+            .putString("rtmp_ssid", form.ssid)
+            .putString("rtmp_psk", form.psk)
+            .putString("rtmp_res", form.resolution)
+            .putString("rtmp_quality", form.quality)
+            .putString("rtmp_eis", form.eis)
+            .apply()
+
+        /** The server shown in the banner: `rtmp://host:port/app/key` -> `host:port`. */
+        internal fun hostOf(url: String) = url.substringAfter("//").substringBefore("/")
+
+        /** The form as the streamer's settings. upstream: MainActivity.startRtmp */
+        internal fun streamSettings(form: RtmpForm, model: CameraModel, pinOverride: String?, identifier: String) =
+            RtmpStreamer.StreamSettings(
+                ssid = form.ssid,
+                psk = form.psk,
+                url = form.url,
+                resolutionByte = OsmoCommands.STREAM_RESOLUTIONS[form.resolution] ?: 0x0A,
+                bitrateKbps = QUALITIES[form.quality] ?: 6000,
+                // Mimo exposes no frame-rate setting; 30 is its default and djictl's.
+                fpsByte = OsmoCommands.STREAM_FPS_30,
+                // Stabilization only goes to the Action 4 and 5 Pro, as djictl.
+                eisByte = if (model.djiStreamType == CameraModel.DJI_TYPE_NONE) null else OsmoCommands.STREAM_EIS[form.eis],
+                action5Pro = model.djiStreamType == CameraModel.DJI_TYPE_ACTION5_PRO,
+                pin = pinOverride ?: model.pairingToken,
+                identifier = identifier,
+            )
     }
 }

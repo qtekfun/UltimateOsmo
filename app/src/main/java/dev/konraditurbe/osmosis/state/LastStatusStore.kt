@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 data class LastStatus(val status: CameraStatus, val atMillis: Long)
 
 /** Kept in prefs as `uo_last_<mac>`; only the numbers the card shows. */
-class LastStatusStore(private val prefs: SharedPreferences) {
+class LastStatusStore(private val prefs: SharedPreferences, private val now: () -> Long = System::currentTimeMillis) {
     private val _all = MutableStateFlow(load())
     val all: StateFlow<Map<String, LastStatus>> = _all.asStateFlow()
 
@@ -22,7 +22,7 @@ class LastStatusStore(private val prefs: SharedPreferences) {
         if (mac.isEmpty() || (s.batteryPercent < 0 && s.storageTotalMb <= 0 && s.sdTotalMb <= 0 && s.internalTotalMb <= 0)) return
         val prev = _all.value[mac]?.status
         if (prev != null && sameShown(prev, s)) return
-        val v = LastStatus(s, System.currentTimeMillis())
+        val v = LastStatus(s, now())
         prefs.edit().putString(PREFIX + mac, encode(v)).apply()
         _all.value = _all.value + (mac to v)
     }
