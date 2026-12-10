@@ -1,5 +1,6 @@
 package dev.konraditurbe.osmosis.compose
 
+import androidx.compose.material3.rememberSliderState
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
@@ -385,7 +386,7 @@ private fun MediaPage(
 
 @Composable
 private fun Detail(label: String, value: String) {
-    ListItem(headlineContent = { Text(value) }, overlineContent = { Text(label) })
+    ListItem(content = { Text(value) }, overlineContent = { Text(label) })
 }
 
 private fun send(context: android.content.Context, action: String, uri: Uri, mime: String, title: String, noApp: String) {
@@ -467,7 +468,7 @@ private fun Photo(
                     stringResource(R.string.preview_unavailable), color = Color.White,
                     modifier = Modifier.background(Color.Black.copy(alpha = 0.6f), MaterialTheme.shapes.small).padding(12.dp),
                 )
-            } else if (current) CircularProgressIndicator(color = Color.White)
+            } else if (current) UoLoading(color = Color.White)
         }
     }
 }
@@ -500,7 +501,7 @@ private fun VideoSurface(urls: List<String>, onReady: (VideoView) -> Unit, onSta
             onRelease = { it.stopPlayback() },
             modifier = Modifier.fillMaxWidth(),
         )
-        if (!ready && error == null) CircularProgressIndicator(color = Color.White)
+        if (!ready && error == null) UoLoading(color = Color.White)
         error?.let { Text(stringResource(R.string.uo_cant_play), color = Color.White) }
     }
     LaunchedEffect(view, ready, error) {
@@ -554,8 +555,10 @@ private fun VideoControls(
                     drawCircle(StatusColors.warn, radius = 7f, center = Offset(x, y - 16f))
                 }
             }
+            val bar = rememberSliderState()
+            bar.value = (dragging ?: (player.positionMs.toFloat() / dur)).coerceIn(0f, 1f)
             Slider(
-                value = dragging ?: (player.positionMs.toFloat() / dur),
+                state = bar,
                 onValueChange = { dragging = it; onScrub((it * dur).toLong()) },
                 onValueChangeFinished = { dragging?.let { onSeek((it * dur).toLong()) }; dragging = null; onScrub(null) },
                 colors = SliderDefaults.colors(inactiveTrackColor = Color.White.copy(alpha = 0.3f)),

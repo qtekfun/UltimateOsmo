@@ -1,5 +1,8 @@
 package dev.konraditurbe.osmosis.compose
 
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.material3.FloatingToolbarDefaults
+import androidx.compose.material3.HorizontalFloatingToolbar
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -16,7 +19,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,8 +51,6 @@ import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -168,15 +168,20 @@ fun GalleryScreen(
         },
         bottomBar = {
             AnimatedVisibility(state.selecting, enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it }) {
-                BottomAppBar {
-                    Button(onClick = { vm.downloadSelected(); showDownloads = true }, modifier = Modifier.padding(start = 8.dp)) {
-                        Icon(Icons.Outlined.Download, null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.uo_download_n, state.selection.size))
+                // Expressive floating toolbar: the secondary actions, and downloading as its FAB.
+                Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp), contentAlignment = Alignment.Center) {
+                    HorizontalFloatingToolbar(
+                        expanded = true,
+                        floatingActionButton = {
+                            FloatingToolbarDefaults.VibrantFloatingActionButton(onClick = { vm.downloadSelected(); showDownloads = true }) {
+                                Icon(Icons.Outlined.Download, stringResource(R.string.uo_download_n, state.selection.size))
+                            }
+                        },
+                        colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
+                    ) {
+                        IconButton(onClick = vm::favoriteSelected) { Icon(Icons.Outlined.FavoriteBorder, stringResource(R.string.favorite)) }
+                        IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, stringResource(R.string.delete)) }
                     }
-                    Spacer(Modifier.weight(1f))
-                    IconButton(onClick = vm::favoriteSelected) { Icon(Icons.Outlined.FavoriteBorder, stringResource(R.string.favorite)) }
-                    IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Outlined.Delete, stringResource(R.string.delete)) }
                 }
             }
         },
@@ -279,7 +284,7 @@ private fun MediaGrid(state: GalleryUiState, vm: GalleryViewModel, onOpen: (Came
         }
         if (state.loadingMore) {
             item(span = { GridItemSpan(maxLineSpan) }, key = "more") {
-                Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { UoLoading() }
             }
         }
     }

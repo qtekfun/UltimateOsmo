@@ -1,11 +1,18 @@
 package dev.konraditurbe.osmosis.compose
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -25,9 +32,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -63,38 +67,44 @@ fun SettingsScreen(onBack: () -> Unit) {
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             ListItem(
-                headlineContent = { Text(stringResource(R.string.uo_theme)) },
+                content = { Text(stringResource(R.string.uo_theme)) },
                 leadingContent = { Icon(Icons.Outlined.Palette, null) },
                 supportingContent = {
                     val modes = listOf(ThemeMode.SYSTEM to R.string.uo_theme_system, ThemeMode.LIGHT to R.string.uo_theme_light, ThemeMode.DARK to R.string.uo_theme_dark)
-                    SingleChoiceSegmentedButtonRow(Modifier.padding(top = 8.dp)) {
+                    // Expressive connected button group: one choice, the checked one changes shape.
+                    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                         modes.forEachIndexed { i, (mode, label) ->
-                            SegmentedButton(
-                                selected = state.theme == mode,
-                                onClick = { settings.setTheme(mode) },
-                                shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                            ) { Text(stringResource(label)) }
+                            ToggleButton(
+                                checked = state.theme == mode,
+                                onCheckedChange = { settings.setTheme(mode) },
+                                shapes = when (i) {
+                                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                    modes.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                                },
+                                modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+                            ) { Text(stringResource(label), maxLines = 1) }
                         }
                     }
                 },
             )
             if (Build.VERSION.SDK_INT >= 31) {
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.uo_dynamic_color)) },
+                    content = { Text(stringResource(R.string.uo_dynamic_color)) },
                     trailingContent = { Switch(checked = state.dynamicColor, onCheckedChange = settings::setDynamicColor) },
                     leadingContent = { Icon(Icons.Outlined.Palette, null) },
                 )
             }
             HorizontalDivider()
             ListItem(
-                headlineContent = { Text(stringResource(R.string.uo_downloads_folder)) },
+                content = { Text(stringResource(R.string.uo_downloads_folder)) },
                 supportingContent = { Text(stringResource(R.string.uo_downloads_folder_desc)) },
                 leadingContent = { Icon(Icons.Outlined.Folder, null) },
             )
             ListItem(
-                headlineContent = { Text(stringResource(R.string.uo_save_logs)) },
+                content = { Text(stringResource(R.string.uo_save_logs)) },
                 supportingContent = { Text(stringResource(R.string.uo_save_logs_desc)) },
-                leadingContent = { Icon(Icons.Outlined.ReceiptLong, null) },
+                leadingContent = { Icon(Icons.AutoMirrored.Outlined.ReceiptLong, null) },
                 trailingContent = {
                     Switch(checked = state.saveLogs, onCheckedChange = { on ->
                         val previous = settings.setSaveLogs(on)
@@ -104,7 +114,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             )
             HorizontalDivider()
             ListItem(
-                headlineContent = { Text(stringResource(R.string.uo_about)) },
+                content = { Text(stringResource(R.string.uo_about)) },
                 supportingContent = {
                     Column {
                         Text(stringResource(R.string.uo_about_body))
@@ -124,10 +134,10 @@ fun SettingsScreen(onBack: () -> Unit) {
 private fun LinkItem(label: String, url: String) {
     val context = LocalContext.current
     ListItem(
-        headlineContent = { Text(label) },
+        onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },
+        content = { Text(label) },
         supportingContent = { Text(url) },
         leadingContent = { Icon(Icons.Outlined.Code, null) },
-        modifier = Modifier.clickable { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },
     )
 }
 

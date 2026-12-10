@@ -1,5 +1,7 @@
 package dev.konraditurbe.osmosis.compose
 
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -51,7 +52,7 @@ import dev.konraditurbe.osmosis.state.JobStatus
 @Composable
 fun DownloadsSheet(queue: DownloadQueue, onDismiss: () -> Unit) {
     val state by queue.state.collectAsStateWithLifecycle()
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Text(stringResource(R.string.uo_downloads), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(8.dp))
@@ -112,7 +113,7 @@ fun DownloadsSheet(queue: DownloadQueue, onDismiss: () -> Unit) {
 @Composable
 private fun JobRow(job: DownloadJob, queue: DownloadQueue) {
     ListItem(
-        headlineContent = { Text(job.file.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        content = { Text(job.file.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         supportingContent = {
             Column {
                 Text(statusText(job), style = MaterialTheme.typography.bodySmall)
