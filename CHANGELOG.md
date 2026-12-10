@@ -7,6 +7,9 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 ### Removed
 - The old View-based interface (MainActivity, MediaPreviewActivity) and the resources only it used.
 
+### Changed
+- Build toolchain: AGP 9.5, Gradle 9.9, Kotlin 2.5, compileSdk 37.1.
+
 ### Added
 - Fork of Osmosis 1.6.1-rc1 (upstream commit 0de3bfc) as `com.qtekfun.ultimateosmo`.
 - Version derived from `appVersion`, release signing from environment variables, CI and release workflows.
@@ -19,5 +22,6 @@ All notable changes to UltimateOsmo. Format based on [Keep a Changelog](https://
 - RTMP livestream from a camera card: form with network, address, resolution, bitrate and stabilization; banner with progress, battery and stop.
 - Camera cards show the last known battery and storage.
 - All upstream adb test hooks work in the new interface.
+- Material 3 Expressive: expressive motion, shape-morphing loading indicator, connected theme buttons, floating toolbar for selected media, secure password fields.
 - Drone pairing shows where the power button is, blinking; the Osmo Nano shows voltage, current and dock state.
 - Settings: theme, dynamic colors, save and share logs, downloads folder, about and credits.

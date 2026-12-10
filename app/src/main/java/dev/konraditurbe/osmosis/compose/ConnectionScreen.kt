@@ -34,9 +34,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -46,20 +45,16 @@ import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Handshake
 import androidx.compose.material.icons.outlined.PermMedia
 import androidx.compose.material.icons.outlined.TouchApp
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -67,8 +62,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,10 +70,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.konraditurbe.osmosis.R
@@ -168,7 +157,7 @@ private fun StepRow(step: StepUi, status: StepStatus, last: Boolean, extra: @Com
                         StepStatus.DONE -> Icon(Icons.Filled.Check, contentDescription = null, tint = fg)
                         StepStatus.FAILED -> Icon(Icons.Outlined.ErrorOutline, contentDescription = null, tint = fg)
                         StepStatus.ACTIVE -> {
-                            CircularProgressIndicator(Modifier.size(44.dp), strokeWidth = 3.dp)
+                            UoLoading(Modifier.size(48.dp))
                             Icon(step.icon, contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
                         }
                         StepStatus.PENDING -> Icon(step.icon, contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
@@ -315,25 +304,7 @@ private fun IssueCard(issue: ConnectionIssue, state: ConnectionState, vm: Connec
 
 @Composable
 private fun PasswordField(initial: String, onSubmit: (String) -> Unit) {
-    var value by rememberSaveable { mutableStateOf(initial) }
-    var visible by rememberSaveable { mutableStateOf(false) }
-    OutlinedTextField(
-        value = value,
-        onValueChange = { value = it },
-        label = { Text(stringResource(R.string.uo_password)) },
-        singleLine = true,
-        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go),
-        keyboardActions = KeyboardActions(onGo = { onSubmit(value) }),
-        trailingIcon = {
-            IconButton(onClick = { visible = !visible }) {
-                Icon(
-                    if (visible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                    contentDescription = stringResource(if (visible) R.string.uo_hide_password else R.string.uo_show_password),
-                )
-            }
-        },
-        modifier = Modifier.fillMaxWidth(),
-    )
-    Button(onClick = { onSubmit(value) }, enabled = value.isNotBlank()) { Text(stringResource(R.string.uo_connect)) }
+    val password = rememberTextFieldState(initial)
+    PasswordInput(password, stringResource(R.string.uo_password), onGo = { onSubmit(password.text.toString()) })
+    Button(onClick = { onSubmit(password.text.toString()) }, enabled = password.text.isNotBlank()) { Text(stringResource(R.string.uo_connect)) }
 }
