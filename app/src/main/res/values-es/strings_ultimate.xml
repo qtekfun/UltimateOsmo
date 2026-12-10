@@ -74,7 +74,7 @@
     <string name="uo_theme_system">Sistema</string>
     <string name="uo_theme_light">Claro</string>
     <string name="uo_theme_dark">Oscuro</string>
-    <string name="uo_dynamic_color">Colores del fondo de pantalla</string>
+    <string name="uo_dynamic_color">Colores dinámicos</string>
     <string name="uo_save_logs">Guardar registros</string>
     <string name="uo_save_logs_desc">Escribe un archivo de registro para compartir cuando algo falle</string>
     <string name="uo_downloads_folder">Descargas</string>
