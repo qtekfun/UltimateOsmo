@@ -73,7 +73,7 @@
     <string name="delete_failed">Error al eliminar (0x%1$04x)</string>
 
     <!-- Log sharing -->
-    <string name="share_logs_chooser">Compartir registros con Konrad</string>
+    <string name="share_logs_chooser">Compartir registros</string>
     <string name="share_logs_failed">No se pudieron compartir los registros: %1$s</string>
     <string name="logs_email_subject">Registros de Osmosis — %1$s</string>
 

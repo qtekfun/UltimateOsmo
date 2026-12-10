@@ -294,8 +294,8 @@ Toda costura que se añada se documentará en `docs/costuras.md` con el diff exa
 
 ## 6. Dudas para el propietario
 
-- **P1. Carpeta de destino y duplicados.** ¿Basta con lo fijo (D9) o quieres poder elegir carpeta y política de duplicados? Lo segundo exige una costura pequeña en `MediaDownloader` y `FrameCapture`.
-- **P2. Interfaz clásica.** ¿Quieres un acceso «interfaz clásica» en Ajustes mientras dura la migración, o la oculto del todo?
-- **P3. Destinatario de los registros.** ¿Qué dirección pongo como destinatario al compartir registros, o se deja sin destinatario?
-- **P4. Hardware.** Solo podré probar con la Osmo Pocket 4P que tengas tú. ¿Hay alguna otra cámara o dron con la que puedas probar?
-- **P5. Primer push.** El hook `pre-push` impide publicar la historia de upstream; tienes que hacer tú el primer `git push` de `main` (ver el mensaje del chat).
+- ~~**P1.**~~ Resuelta: carpetas fijas como en Osmosis; lo ya guardado se omite (D9). **P1. Carpeta de destino y duplicados.** ¿Basta con lo fijo (D9) o quieres poder elegir carpeta y política de duplicados? Lo segundo exige una costura pequeña en `MediaDownloader` y `FrameCapture`.
+- ~~**P2.**~~ Superada: la interfaz antigua se retiró (D32). **P2. Interfaz clásica.** ¿Quieres un acceso «interfaz clásica» en Ajustes mientras dura la migración, o la oculto del todo?
+- ~~**P3.**~~ Resuelta: sin destinatario y con título neutro, «Compartir registros». **P3. Destinatario de los registros.** ¿Qué dirección pongo como destinatario al compartir registros, o se deja sin destinatario?
+- ~~**P4.**~~ Resuelta: se prueba con la Osmo Pocket 4P. **P4. Hardware.** Solo podré probar con la Osmo Pocket 4P que tengas tú. ¿Hay alguna otra cámara o dron con la que puedas probar?
+- ~~**P5.**~~ Hecho. **P5. Primer push.** El hook `pre-push` impide publicar la historia de upstream; tienes que hacer tú el primer `git push` de `main` (ver el mensaje del chat).

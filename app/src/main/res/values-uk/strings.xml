@@ -73,7 +73,7 @@
     <string name="delete_failed">Не вдалося видалити (0x%1$04x)</string>
 
     <!-- Log sharing -->
-    <string name="share_logs_chooser">Поділитися журналами з Konrad</string>
+    <string name="share_logs_chooser">Поділитися журналами</string>
     <string name="share_logs_failed">Не вдалося поділитися журналами: %1$s</string>
     <string name="logs_email_subject">Журнали Osmosis — %1$s</string>
 

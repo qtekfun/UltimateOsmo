@@ -33,5 +33,6 @@ Complementa la sección 5 de `docs/fase0.md`. Cada decisión se puede revisar; l
 
 Ver `docs/fase0.md`, sección 6 (P1 a P5), y además:
 
-- **P6.** ¿Subimos a AGP 9 y compileSdk 37 para tener Material 3 Expressive completo? Cambia la cadena de compilación respecto a upstream y a lo que F‑Droid usa hoy para Osmosis.
+- ~~**P6.**~~ Resuelta: sí, se sube a Gradle 9, AGP 9, Kotlin 2.5 y compileSdk 37 para Material 3 Expressive (D38).
+- **Fase 5:** sí, descargas en segundo plano con notificación (D39).
 - ~~**P7.**~~ Resuelta: interfaz antigua retirada (D32).
