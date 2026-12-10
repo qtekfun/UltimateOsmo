@@ -4,12 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LiveTv
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
@@ -18,7 +17,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,8 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import dev.konraditurbe.osmosis.R
 import dev.konraditurbe.osmosis.duml.OsmoCommands
@@ -43,8 +39,7 @@ import dev.konraditurbe.osmosis.state.RtmpForm
 fun RtmpDialog(cameraName: String, initial: RtmpForm, eisSupported: Boolean, onDismiss: () -> Unit, onStart: (RtmpForm) -> Unit) {
     var url by rememberSaveable { mutableStateOf(initial.url) }
     var ssid by rememberSaveable { mutableStateOf(initial.ssid) }
-    var psk by rememberSaveable { mutableStateOf(initial.psk) }
-    var showPsk by rememberSaveable { mutableStateOf(false) }
+    val psk = rememberTextFieldState(initial.psk)
     var res by rememberSaveable { mutableStateOf(initial.resolution) }
     var quality by rememberSaveable { mutableStateOf(initial.quality) }
     var eis by rememberSaveable { mutableStateOf(initial.eis) }
@@ -64,17 +59,7 @@ fun RtmpDialog(cameraName: String, initial: RtmpForm, eisSupported: Boolean, onD
                     ssid, { ssid = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.rtmp_ssid_hint)) },
                 )
-                OutlinedTextField(
-                    psk, { psk = it }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.rtmp_psk_hint)) },
-                    visualTransformation = if (showPsk) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    trailingIcon = {
-                        IconButton(onClick = { showPsk = !showPsk }) {
-                            Icon(if (showPsk) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, null)
-                        }
-                    },
-                )
+                PasswordInput(psk, stringResource(R.string.rtmp_psk_hint))
                 Choice(stringResource(R.string.rtmp_resolution), res, OsmoCommands.STREAM_RESOLUTIONS.keys.toList()) { res = it }
                 Choice(stringResource(R.string.rtmp_quality), quality, LiveServicesRepository.QUALITIES.keys.toList()) { quality = it }
                 // Only Action 4 / Action 5 Pro get SetImageStabilization; elsewhere the camera keeps its own.
@@ -85,7 +70,7 @@ fun RtmpDialog(cameraName: String, initial: RtmpForm, eisSupported: Boolean, onD
             }
         },
         confirmButton = {
-            TextButton(onClick = { onStart(RtmpForm(url, ssid, psk, res, quality, eis)) }) { Text(stringResource(R.string.rtmp_start_button)) }
+            TextButton(onClick = { onStart(RtmpForm(url, ssid, psk.text.toString(), res, quality, eis)) }) { Text(stringResource(R.string.rtmp_start_button)) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
