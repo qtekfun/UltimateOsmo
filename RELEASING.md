@@ -35,6 +35,22 @@ Gradle reads `UO_KEYSTORE_FILE` (the path of the decoded keystore), `UO_KEYSTORE
    ```
 4. The **Release** workflow checks that the tag matches `appVersion`, runs `./gradlew check`, builds the signed APK and publishes a GitHub Release with `UltimateOsmo-X.Y.Z.apk` and the notes of that version. Release candidates (`-rc.N`) are marked as pre-releases.
 
+## What the pipelines check
+
+| Workflow | When | What |
+|---|---|---|
+| **CI** (`ci.yml`) | Every PR and push to `main` | `./gradlew check` (lint and unit tests), the debug APK as an artifact, and `scripts/check-forbidden.sh`: no Play Services, Firebase, analytics or crash reporting in the dependencies or in the dex code. |
+| **CI**, job `reproducible` | Same | `scripts/check-reproducible.sh`: builds the unsigned release twice, in two directories and without the build cache, and fails unless both APKs are identical. If they differ, both are uploaded so the differing entries can be inspected. |
+| **Workflow security** (`zizmor.yml`) | PRs and pushes that touch `.github/` | zizmor: permissions, template injection, unpinned actions, cache poisoning, Dependabot cooldown. |
+| **Release** (`release.yml`) | Tag `v*` | Tag matches `appVersion`, `check`, signed build without the Gradle cache, forbidden dependencies, `apksigner verify`, a `.sha256` file and a signed build provenance attestation, then the GitHub Release. |
+
+Both scripts run locally as well. To check a downloaded release:
+
+```sh
+sha256sum -c UltimateOsmo-X.Y.Z.apk.sha256
+gh attestation verify UltimateOsmo-X.Y.Z.apk -R qtekfun/UltimateOsmo
+```
+
 ## Merging upstream (Osmosis)
 
 ```sh
@@ -53,10 +69,11 @@ Expected conflicts and how to solve them:
 | `.github/workflows/build_app.yml`, `test.yml` | Deleted here: keep them deleted. |
 | `README.md` | Keep ours; check upstream's for new supported cameras. |
 | `app/src/main/AndroidManifest.xml` | Keep our launcher activity; take upstream's new permissions or components. |
+| `ui/MainActivity.kt`, `ui/MediaPreviewActivity.kt` and the other old views, `res/layout/*` | Deleted here (the Compose interface replaced them): port the change to `state/` or `compose/` as described below, then keep them deleted. |
 
 The engine packages (`ble/`, `net/`, `duml/`, `dcf/`, `camera/`, `rsdk/`, `drone/`, `stream/`, `core/`) are not modified here, so they merge cleanly. Any seam added to them is listed in `docs/costuras.md`.
 
-**Connection logic lives in upstream's `ui/MainActivity.kt`.** Our `state/` layer carries a copy of it, marked with `// upstream: MainActivity.<function>` comments. After every merge, review the diff of that file and port each change by hand:
+**Connection logic lives in upstream's `ui/MainActivity.kt`.** That file is deleted here, so a merge that touches it stops with a modify/delete conflict, which is the reminder. Our `state/` layer carries a copy of it, marked with `// upstream: MainActivity.<function>` comments. After every merge, review the diff of that file and port each change by hand:
 
 ```sh
 git diff ORIG_HEAD..upstream/main -- app/src/main/java/dev/konraditurbe/osmosis/ui/MainActivity.kt
