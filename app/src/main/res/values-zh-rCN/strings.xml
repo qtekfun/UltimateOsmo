@@ -75,7 +75,7 @@
     <string name="bulk_delete_none">所选文件均无法删除——相机未为它们提供 handle。</string>
 
     <!-- Log sharing -->
-    <string name="share_logs_chooser">与 Konrad 分享日志</string>
+    <string name="share_logs_chooser">分享日志</string>
     <string name="share_logs_failed">无法分享日志：%1$s</string>
     <string name="logs_email_subject">Osmosis 日志 — %1$s</string>
 

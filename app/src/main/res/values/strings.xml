@@ -73,7 +73,7 @@
     <string name="delete_failed">Delete failed (0x%1$04x)</string>
 
     <!-- Log sharing -->
-    <string name="share_logs_chooser">Share logs with Konrad</string>
+    <string name="share_logs_chooser">Share logs</string>
     <string name="share_logs_failed">Couldn\'t share logs: %1$s</string>
     <string name="logs_email_subject">Osmosis logs — %1$s</string>
 

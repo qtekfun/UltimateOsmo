@@ -73,7 +73,7 @@
     <string name="delete_failed">Löschen fehlgeschlagen (0x%1$04x)</string>
 
     <!-- Log sharing -->
-    <string name="share_logs_chooser">Protokolle mit Konrad teilen</string>
+    <string name="share_logs_chooser">Protokolle teilen</string>
     <string name="share_logs_failed">Protokolle konnten nicht geteilt werden: %1$s</string>
     <string name="logs_email_subject">Osmosis-Protokolle — %1$s</string>
 
