@@ -68,10 +68,6 @@
     <string name="uo_connect_anyway">Connect anyway</string>
 
     <!-- Gallery -->
-    <plurals name="uo_files">
-        <item quantity="one">%d file</item>
-        <item quantity="other">%d files</item>
-    </plurals>
     <string name="uo_disconnect">Disconnect</string>
     <string name="uo_filter_all">All</string>
     <string name="uo_filter_photos">Photos</string>

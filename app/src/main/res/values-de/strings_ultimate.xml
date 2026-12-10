@@ -64,10 +64,6 @@
     <string name="uo_connect_anyway">Trotzdem verbinden</string>
 
     <!-- Gallery -->
-    <plurals name="uo_files">
-        <item quantity="one">%d Datei</item>
-        <item quantity="other">%d Dateien</item>
-    </plurals>
     <string name="uo_disconnect">Trennen</string>
     <string name="uo_filter_all">Alle</string>
     <string name="uo_filter_photos">Fotos</string>
