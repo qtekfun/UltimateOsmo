@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.konraditurbe.osmosis.R
+import dev.konraditurbe.osmosis.ble.CameraModel
 import dev.konraditurbe.osmosis.core.CameraFile
 import dev.konraditurbe.osmosis.core.CameraStatus
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +36,8 @@ data class GalleryUiState(
     val loadingMore: Boolean = false,
     val moreAvailable: Boolean = false,
     val busy: Boolean = false,
+    /** Voltage, current and dock line: only the Nano's battery frame layout is known. upstream: isNano() */
+    val showPower: Boolean = false,
 ) {
     val selecting get() = selection.isNotEmpty()
     val visible: List<CameraFile> get() = sections.flatMap { it.files }
@@ -90,7 +93,10 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
                 sessionGen = s.generation
                 thumbnails.clear()
                 files.value = s.files
-                local.value = GalleryUiState(name = s.name, moreAvailable = s.datalink.moreAvailable)
+                local.value = GalleryUiState(
+                    name = s.name, moreAvailable = s.datalink.moreAvailable,
+                    showPower = s.modelId == CameraModel.ID_OSMO_NANO,
+                )
                 refreshDownloaded()
                 if (TestHooks.pageAuto) loadMore()
             }

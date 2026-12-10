@@ -149,7 +149,7 @@ fun GalleryScreen(
                     title = {
                         Column {
                             Text(state.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            StatusChips(state.status)
+                            StatusChips(state.status, showPower = state.showPower)
                         }
                     },
                     navigationIcon = {
