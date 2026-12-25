@@ -29,7 +29,7 @@ Gradle reads `UO_KEYSTORE_FILE` (the path of the decoded keystore), `UO_KEYSTORE
 
 1. Move the `[Unreleased]` notes in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD`.
 2. Set `appVersion=X.Y.Z` in `gradle.properties`.
-3. Commit (`chore: release X.Y.Z`), merge to `main`, then tag and push the tag:
+3. Commit (`chore: release X.Y.Z`), merge to `master`, then tag and push the tag:
    ```sh
    git tag vX.Y.Z && git push origin vX.Y.Z
    ```
@@ -39,7 +39,7 @@ Gradle reads `UO_KEYSTORE_FILE` (the path of the decoded keystore), `UO_KEYSTORE
 
 | Workflow | When | What |
 |---|---|---|
-| **CI** (`ci.yml`) | Every PR and push to `main` | `./gradlew check` (lint and unit tests), the debug APK as an artifact, and `scripts/check-forbidden.sh`: no Play Services, Firebase, analytics or crash reporting in the dependencies or in the dex code. |
+| **CI** (`ci.yml`) | Every PR and push to `master` | `./gradlew check` (lint and unit tests), the debug APK as an artifact, and `scripts/check-forbidden.sh`: no Play Services, Firebase, analytics or crash reporting in the dependencies or in the dex code. |
 | **CI**, job `reproducible` | Same | `scripts/check-reproducible.sh`: builds the unsigned release twice, in two directories and without the build cache, and fails unless both APKs are identical. If they differ, both are uploaded so the differing entries can be inspected. |
 | **Workflow security** (`zizmor.yml`) | PRs and pushes that touch `.github/` | zizmor: permissions, template injection, unpinned actions, cache poisoning, Dependabot cooldown. |
 | **Release** (`release.yml`) | Tag `v*` | Tag matches `appVersion`, `check`, signed build without the Gradle cache, forbidden dependencies, `apksigner verify`, a `.sha256` file and a signed build provenance attestation, then the GitHub Release. |
@@ -56,7 +56,7 @@ gh attestation verify UltimateOsmo-X.Y.Z.apk -R qtekfun/UltimateOsmo
 ```sh
 git remote add upstream https://github.com/KonradIT/osmosis.git   # once
 git fetch upstream
-git switch -c merge/upstream-YYYYMMDD main
+git switch -c merge/upstream-YYYYMMDD master
 git merge upstream/main
 ```
 
